@@ -24,57 +24,26 @@
     }
 
     body[data-theme="dark"] {
-      --bg: #1b0f14;
-      --card: #28161e;
-      --pink: #fb7185;
-      --pink-dark: #e11d48;
-      --pink-soft: #3d1e2b;
-      --ink: #fff1f5;
-      --muted: #d6a8b8;
-      --border: #52293a;
-      --chat-bg: #201218;
-      --mine: #4a1f31;
-      --other: #311b25;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      --bg-overlay: rgba(27, 15, 20, 0.76);
+      --bg: #1b0f14; --card: #28161e; --pink: #fb7185; --pink-dark: #e11d48;
+      --pink-soft: #3d1e2b; --ink: #fff1f5; --muted: #d6a8b8; --border: #52293a;
+      --chat-bg: #201218; --mine: #4a1f31; --other: #311b25;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45); --bg-overlay: rgba(27, 15, 20, 0.76);
     }
 
     body[data-theme="light"] {
-      --bg: #fdf8fa;
-      --card: #ffffff;
-      --pink: #db2777;
-      --pink-dark: #be185d;
-      --pink-soft: #fce7f3;
-      --ink: #1f1720;
-      --muted: #6b5b66;
-      --border: #ebd4e0;
-      --chat-bg: #faf6f8;
-      --mine: #fce7f3;
-      --other: #ffffff;
+      --bg: #fdf8fa; --card: #ffffff; --pink: #db2777; --pink-dark: #be185d;
+      --pink-soft: #fce7f3; --ink: #1f1720; --muted: #6b5b66; --border: #ebd4e0;
+      --chat-bg: #faf6f8; --mine: #fce7f3; --other: #ffffff;
       --bg-overlay: rgba(253, 248, 250, 0.72);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background: var(--bg); color: var(--ink);
-      min-height: 100dvh; overflow-x: hidden;
-      -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+      margin: 0; padding: 0; font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink); min-height: 100dvh; overflow-x: hidden;
     }
 
-    .photo-bg {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-size: cover; background-position: center; display: none;
-    }
-    .photo-bg.active { display: block; }
-    .photo-bg::after { content: ""; position: absolute; inset: 0; background: var(--bg-overlay); }
-
-    .app-shell {
-      position: relative; z-index: 1; max-width: 480px; margin: 0 auto;
-      min-height: 100dvh; display: flex; flex-direction: column;
-    }
-
+    .app-shell { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; }
     .screen { display: none; flex: 1; flex-direction: column; min-height: 100dvh; padding-bottom: 84px; }
     .screen.active { display: flex; }
 
@@ -87,7 +56,7 @@
     .strawberry-btn:active { transform: scale(0.95); }
     .strawberry-btn .icon { font-size: 20px; line-height: 1; }
     .strawberry-btn .label { font-size: 11px; font-weight: 800; color: var(--pink-dark); line-height: 1.1; white-space: nowrap; }
-    .strawberry-btn.active { background: var(--pink); box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.28); }
+    .strawberry-btn.active { background: var(--pink); }
     .strawberry-btn.active .label { color: #fff; }
 
     .login-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px; gap: 16px; background: radial-gradient(circle at top, #ffd6e4 0%, var(--bg) 60%); }
@@ -97,7 +66,6 @@
     .input { width: 100%; padding: 13px 15px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--card); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; outline: none; }
     .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 16px; background: var(--pink); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(225, 29, 72, 0.25); }
     .btn.secondary { background: var(--pink-soft); color: var(--pink-dark); box-shadow: none; }
-    .error-msg { min-height: 20px; color: #be123c; font-size: 13px; margin-top: 8px; font-weight: 700; }
 
     .welcome-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; gap: 18px; background: linear-gradient(180deg, #ffe3ec 0%, var(--bg) 70%); }
     .welcome-title { font-size: 28px; font-weight: 800; color: var(--pink-dark); margin: 0; }
@@ -110,16 +78,27 @@
     .home-grid { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .couple-banner { background: var(--card); border: 2px solid var(--border); border-radius: 24px; padding: 20px; text-align: center; box-shadow: var(--shadow); }
     .menu-btn { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--border); font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer; }
-
     .call-log-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 12px 14px; }
     .call-log-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 700; }
     .call-log-item:last-child { border-bottom: none; }
 
-    .chat-messages { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; background-color: var(--chat-bg); max-height: calc(100dvh - 210px); }
-    .msg { max-width: 82%; padding: 9px 12px; border-radius: 18px; background: var(--other); border: 1px solid var(--border); align-self: flex-start; font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .chat-messages { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; background-color: var(--chat-bg); max-height: calc(100dvh - 235px); }
+    .msg {
+      max-width: 82%; padding: 9px 12px; border-radius: 18px; background: var(--other);
+      border: 1px solid var(--border); align-self: flex-start; font-size: 15px; font-weight: 700;
+      line-height: 1.5; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
     .msg.mine { background: var(--mine); align-self: flex-end; }
+    .msg.pressing { transform: scale(0.97); box-shadow: 0 0 0 2px var(--pink); }
     .msg-sender { font-size: 11px; font-weight: 800; color: var(--pink-dark); margin-bottom: 3px; }
-    .msg-footer { display: flex; align-items: center; justify-content: flex-end; gap: 5px; font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+    .msg-footer { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+    .read-tick { font-weight: 800; letter-spacing: -1px; }
+    .read-tick.seen { color: #0284c7; }
+
+    .emoji-bar { display: none; flex-wrap: wrap; gap: 6px; padding: 6px; background: var(--bg); border-radius: 14px; border: 1px solid var(--border); }
+    .emoji-bar.open { display: flex; }
+    .emoji-chip { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 4px 8px; font-size: 18px; cursor: pointer; }
 
     .composer { padding: 8px 10px; background: var(--card); border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
     .composer-row { display: flex; align-items: center; gap: 6px; }
@@ -145,93 +124,71 @@
     .incoming-banner.active { display: flex; }
 
     .salawat-toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 110;
-      background: #2b1920;
-      color: #fff;
-      border: 2px solid #fb7185;
-      border-radius: 18px;
-      padding: 12px 18px;
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      max-width: calc(100% - 28px);
-      text-align: center;
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-16px); opacity: 0; pointer-events: none;
+      z-index: 130; background: #2b1920; color: #fff; border: 2px solid #fb7185; border-radius: 18px;
+      padding: 12px 18px; font-size: 14px; font-weight: 800; transition: 0.25s ease; max-width: calc(100% - 28px); text-align: center;
     }
-    .salawat-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .salawat-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .call-modal { position: fixed; inset: 0; background: #160a10; color: #fff; display: none; flex-direction: column; justify-content: space-between; padding: 28px 20px; z-index: 80; text-align: center; }
     .call-modal.active { display: flex; }
     .call-avatar-big { width: 120px; height: 120px; border-radius: 50%; background: #3d1e2b; border: 3px solid var(--pink); display: grid; place-items: center; font-size: 58px; margin: 0 auto 14px; }
     .call-controls-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
+    .msg-menu-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .msg-menu-backdrop.open { display: flex; }
+    .msg-menu { width: 100%; max-width: 300px; background: var(--card); border: 2px solid var(--border); border-radius: 22px; padding: 10px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); }
+    .msg-menu-btn { width: 100%; padding: 11px 14px; border: none; border-radius: 14px; background: var(--pink-soft); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 800; text-align: right; cursor: pointer; }
+    .msg-menu-btn.danger { background: #ffe4e6; color: #be123c; }
+
     .settings-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .setting-box { background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 14px; font-weight: 700; }
     .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 
-    .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; background: #2b1920; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: 0.2s ease; z-index: 98; }
+    .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; background: #2b1920; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: 0.2s ease; z-index: 125; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--card); border-top: 1px solid var(--border); display: none; grid-template-columns: repeat(4, 1fr); padding: 6px 6px; gap: 6px; z-index: 30; }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--card); border-top: 1px solid var(--border); display: none; grid-template-columns: repeat(4, 1fr); padding: 6px; gap: 6px; z-index: 30; }
     .bottom-nav.active { display: grid; }
     .nav-item { border: 1.5px solid var(--border); background: var(--pink-soft); color: var(--pink-dark); border-radius: 14px; padding: 6px 4px; font-family: inherit; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
-    .nav-item .icon { font-size: 18px; line-height: 1; }
     .nav-item.active { background: var(--pink); color: #fff; border-color: var(--pink); }
   </style>
 </head>
 <body data-theme="pink">
-  <div class="photo-bg" id="photoBg" aria-hidden="true"></div>
   <div id="salawatToast" class="salawat-toast" aria-live="polite"></div>
 
-  <!-- Banner for Incoming Call OR Table Invite -->
   <div id="incomingBanner" class="incoming-banner">
     <div>
       <div style="font-size:15px;font-weight:800" id="bannerTitle">تنبيه 🍓</div>
       <div style="font-size:12px;opacity:0.85" id="bannerSub">...</div>
     </div>
     <div style="display:flex;gap:8px">
-      <button type="button" class="strawberry-btn" id="bannerAcceptBtn" onclick="handleBannerAccept()">
+      <button type="button" class="strawberry-btn" onclick="handleBannerAccept()">
         <span class="icon">🍓</span>
         <span class="label">قبول</span>
       </button>
-      <button type="button" class="strawberry-btn" id="bannerRejectBtn" onclick="handleBannerReject()">
-        <span class="icon">🍓</span>
+      <button type="button" class="strawberry-btn" onclick="handleBannerReject()">
+        <span class="icon">🍏</span>
         <span class="label">رفض</span>
       </button>
     </div>
   </div>
 
   <div class="app-shell">
-    <!-- 1. LOGIN -->
     <section id="loginScreen" class="screen active">
       <div class="login-wrap">
         <div class="hero-card">
           <div class="avatar-badge">🍓</div>
           <h1 style="margin:0;color:var(--pink-dark)">فراولة</h1>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:13px;font-weight:700">تسجيل الدخول الخاص</p>
-          <div class="poem-box">
-            يا عطر عمري ويا أحلى فراولتي<br>
-            نبضُ الفؤاد وبستانُ الهوى النّضرِ
-          </div>
           <form id="loginForm" style="display:flex;flex-direction:column;gap:10px">
             <input id="codeInput" class="input" type="text" placeholder="أدخل الرمز (هدى أو سيداحمد)" autocomplete="off" required />
             <button class="btn" type="submit">دخول</button>
           </form>
-          <div class="error-msg" id="loginError"></div>
+          <div id="loginError" style="color:#be123c;font-size:13px;font-weight:700;margin-top:8px"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. WELCOME -->
     <section id="welcomeScreen" class="screen">
       <div class="welcome-wrap">
         <div class="avatar-badge" style="width:104px;height:104px;font-size:52px">🙈</div>
@@ -241,7 +198,6 @@
       </div>
     </section>
 
-    <!-- 3. HOME -->
     <section id="homeScreen" class="screen">
       <div class="topbar">
         <div class="user-meta">
@@ -252,7 +208,7 @@
           </div>
         </div>
         <button type="button" class="strawberry-btn" onclick="logout()">
-          <span class="icon">🍓</span>
+          <span class="icon">🍏</span>
           <span class="label">خروج</span>
         </button>
       </div>
@@ -265,7 +221,6 @@
         <button class="menu-btn" onclick="startVoiceCall()"><span>🍓 مكالمة صوتية</span><span>←</span></button>
         <button class="menu-btn" onclick="goScreen('gameScreen')"><span>🍓 طاولة الأسئلة</span><span>←</span></button>
         <button class="menu-btn" onclick="goScreen('settingsScreen')"><span>🍓 الإعدادات</span><span>←</span></button>
-
         <div class="call-log-card">
           <div style="font-weight:800;font-size:14px;color:var(--pink-dark);margin-bottom:6px">سجل المكالمات الصوتية</div>
           <div id="callLogList" style="font-size:13px;color:var(--muted);font-weight:700">لا توجد مكالمات بعد.</div>
@@ -273,7 +228,6 @@
       </div>
     </section>
 
-    <!-- 4. CHAT -->
     <section id="chatScreen" class="screen">
       <div class="topbar">
         <div class="user-meta">
@@ -287,18 +241,32 @@
             <div style="font-size:11px;color:var(--muted);font-weight:700" id="syncStatus">متصل بـ Firebase</div>
           </div>
         </div>
-        <div class="topbar-actions">
-          <button type="button" class="strawberry-btn" onclick="startVoiceCall()">
-            <span class="icon">🍓</span>
-            <span class="label">اتصال</span>
-          </button>
-        </div>
+        <button type="button" class="strawberry-btn" onclick="startVoiceCall()">
+          <span class="icon">🍓</span>
+          <span class="label">اتصال</span>
+        </button>
       </div>
 
       <div id="messagesList" class="chat-messages"></div>
 
       <div class="composer">
+        <div id="emojiBar" class="emoji-bar">
+          <button type="button" class="emoji-chip" onclick="insertEmoji('🍓')">🍓</button>
+          <button type="button" class="emoji-chip" onclick="insertEmoji('🍏')">🍏</button>
+          <button type="button" class="emoji-chip" onclick="insertEmoji('❤️')">❤️</button>
+          <button type="button" class="emoji-chip" onclick="insertEmoji('🙈')">🙈</button>
+          <button type="button" class="emoji-chip" onclick="insertEmoji('😍')">😍</button>
+          <button type="button" class="emoji-chip" onclick="insertEmoji('😂')">😂</button>
+          <button type="button" class="emoji-chip" onclick="insertEmoji('😘')">😘</button>
+          <button type="button" class="emoji-chip" onclick="insertEmoji('🥺')">🥺</button>
+          <button type="button" class="emoji-chip" onclick="insertEmoji('✨')">✨</button>
+          <button type="button" class="emoji-chip" onclick="insertEmoji('🌹')">🌹</button>
+        </div>
         <div class="composer-row">
+          <button type="button" class="strawberry-btn" onclick="toggleEmojiBar()">
+            <span class="icon">😊</span>
+            <span class="label">إيموجي</span>
+          </button>
           <input id="msgInput" type="text" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendText();}" />
           <button type="button" class="strawberry-btn active" onclick="sendText()">
             <span class="icon">🍓</span>
@@ -308,7 +276,6 @@
       </div>
     </section>
 
-    <!-- 5. GAME TABLE -->
     <section id="gameScreen" class="screen">
       <div class="topbar">
         <div class="user-meta">
@@ -326,9 +293,9 @@
 
       <div class="game-wrap">
         <div class="table-status-box">
-          <span id="tableStatusText">حالة الطاولة: بانتظار قبول الطرف الآخر</span>
+          <span id="tableStatusText">حالة الطاولة: غير مفعّلة</span>
           <button type="button" class="strawberry-btn" onclick="leaveTable()">
-            <span class="icon">🍓</span>
+            <span class="icon">🍏</span>
             <span class="label">مغادرة</span>
           </button>
         </div>
@@ -345,28 +312,23 @@
             <button class="cat-pill" data-cat="funny" onclick="selectCat('funny', this)">مضحك</button>
             <button class="cat-pill" data-cat="challenge" onclick="selectCat('challenge', this)">تحدي</button>
           </div>
-
           <div class="question-card">
-            <div id="qCategory" style="font-size:12px;font-weight:800;color:var(--pink);margin-bottom:8px">سؤال رومانسي</div>
+            <div id="qCategory" style="font-size:12px;font-weight:800;color:var(--pink);margin-bottom:8px">سؤال</div>
             <div id="qText" style="font-size:18px;font-weight:800;line-height:1.6">اضغط «سحب سؤال»</div>
           </div>
-
           <button class="btn" onclick="nextQuestion()">سحب سؤال</button>
-
           <div style="display:flex;gap:8px;align-items:center">
             <input id="gameAnswerInput" class="input" type="text" placeholder="اكتب جوابك على الطاولة..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendGameAnswer();}" />
             <button type="button" class="strawberry-btn active" onclick="sendGameAnswer()">
               <span class="icon">🍓</span>
-              <span class="label">إرسال الجواب</span>
+              <span class="label">إرسال</span>
             </button>
           </div>
-
           <div class="answers-list" id="gameAnswersList"></div>
         </div>
       </div>
     </section>
 
-    <!-- 6. SETTINGS -->
     <section id="settingsScreen" class="screen">
       <div class="topbar">
         <div class="user-meta">
@@ -393,14 +355,13 @@
     </section>
 
     <nav id="bottomNav" class="bottom-nav">
-      <button class="nav-item" data-target="chatScreen" onclick="goScreen('chatScreen')"><span class="icon">🍓</span><span>الدردشة</span></button>
-      <button class="nav-item" data-target="gameScreen" onclick="goScreen('gameScreen')"><span class="icon">🍓</span><span>الطاولة</span></button>
-      <button class="nav-item" data-target="homeScreen" onclick="goScreen('homeScreen')"><span class="icon">🍓</span><span>الرئيسية</span></button>
-      <button class="nav-item" data-target="settingsScreen" onclick="goScreen('settingsScreen')"><span class="icon">🍓</span><span>الإعدادات</span></button>
+      <button class="nav-item" data-target="chatScreen" onclick="goScreen('chatScreen')"><span>🍓</span><span>الدردشة</span></button>
+      <button class="nav-item" data-target="gameScreen" onclick="goScreen('gameScreen')"><span>🍓</span><span>الطاولة</span></button>
+      <button class="nav-item" data-target="homeScreen" onclick="goScreen('homeScreen')"><span>🍓</span><span>الرئيسية</span></button>
+      <button class="nav-item" data-target="settingsScreen" onclick="goScreen('settingsScreen')"><span>🍓</span><span>الإعدادات</span></button>
     </nav>
   </div>
 
-  <!-- VOICE-ONLY CALL MODAL -->
   <div id="callModal" class="call-modal">
     <div>
       <div class="call-avatar-big">🍓</div>
@@ -408,28 +369,27 @@
       <div id="callStatus" style="font-size:14px;font-weight:700;opacity:0.85;margin-top:6px">جاري الرنين...</div>
     </div>
     <div class="call-controls-row">
-      <button type="button" class="strawberry-btn" id="btnMic" onclick="toggleMute()">
-        <span class="icon">🍓</span>
-        <span class="label">المايك</span>
-      </button>
-      <button type="button" class="strawberry-btn" id="btnSpeaker" onclick="toggleSpeaker()">
-        <span class="icon">🍓</span>
-        <span class="label">مكبر الصوت</span>
-      </button>
-      <button type="button" class="strawberry-btn active" onclick="endCall()">
-        <span class="icon">🍓</span>
-        <span class="label">إغلاق</span>
-      </button>
+      <button type="button" class="strawberry-btn" id="btnMic" onclick="toggleMute()"><span class="icon">🍓</span><span class="label">المايك</span></button>
+      <button type="button" class="strawberry-btn" id="btnSpeaker" onclick="toggleSpeaker()"><span class="icon">🍏</span><span class="label">مكبر الصوت</span></button>
+      <button type="button" class="strawberry-btn active" onclick="endCall()"><span class="icon">🍓</span><span class="label">إغلاق</span></button>
+    </div>
+  </div>
+
+  <div id="msgMenuBackdrop" class="msg-menu-backdrop" onclick="if(event.target===this)closeMsgMenu()">
+    <div class="msg-menu">
+      <button type="button" class="msg-menu-btn" onclick="copySelectedMessage()">نسخ الرسالة</button>
+      <button type="button" class="msg-menu-btn" id="menuEditBtn" onclick="editSelectedMessage()">تعديل الرسالة</button>
+      <button type="button" class="msg-menu-btn danger" id="menuDeleteBtn" onclick="deleteSelectedMessage()">حذف الرسالة</button>
+      <button type="button" class="msg-menu-btn" onclick="closeMsgMenu()">إلغاء</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const FIREBASE_CONFIG = {
-      databaseURL: "https://farawle-5106d-default-rtdb.firebaseio.com"
-    };
+    const FIREBASE_DB = "https://farawle-5106d-default-rtdb.firebaseio.com";
     const ROOM_MESSAGES_PATH = "rooms/farawla/messages";
+    const ROOM_READ_PATH = "rooms/farawla/readState";
     const ROOM_CALLS_PATH = "rooms/farawla/calls";
     const ROOM_GAME_TABLE_PATH = "rooms/farawla/gameTable";
     const STORAGE_KEY = "strawberry_chat_messages_v1";
@@ -447,198 +407,182 @@
       challenge: ["أرسل فويس لمدة 10 ثوانٍ تقول فيه اسمي بأهدأ نبرة.", "اكتب ثلاث كلمات تصفني بها الآن دون تفكير."]
     };
 
-    let currentUser = null;
-    let messages = loadLocalMessages();
-    let isSendingMessage = false;
-    let pollTimer = null;
-    let ringTimer = null;
-    let ringAudioCtx = null;
-
-    let activeCallId = null;
-    let incomingCall = null;
-    let incomingTableInvite = null;
+    let currentUser = null, messages = loadLocalMessages(), readState = {}, selectedMsgId = null;
+    let isSending = false, pollTimer = null, ringTimer = null, ringAudioCtx = null;
+    let activeCallId = null, incomingCall = null, incomingTableInvite = null;
     let tableState = { host: null, guest: null, status: "idle", category: "romantic", question: "", answers: [] };
-    let currentCat = "romantic";
-    let localStream = null, isMuted = false, isSpeakerOn = false;
+    let currentCat = "romantic", localStream = null, isMuted = false, isSpeakerOn = false;
 
-    function normalizeAr(str) {
-      return (str || "").trim().replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, "");
+    function normalizeAr(s) { return (s || "").trim().replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, ""); }
+    function loadLocalMessages() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } }
+    function fbUrl(path) { return `${FIREBASE_DB.replace(/\/+$/, "")}/${path}.json`; }
+    async function fbPut(path, data) {
+      const res = await fetch(fbUrl(path), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error("write error");
+      return res.json();
     }
     function showToast(text) {
       const el = document.getElementById("toast");
       el.textContent = text; el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
-    }
-    function loadLocalMessages() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
-    }
-    function fbUrl(path) {
-      return `${FIREBASE_CONFIG.databaseURL.replace(/\/+$/, "")}/${path}.json`;
-    }
-    async function fbPut(path, data) {
-      const res = await fetch(fbUrl(path), {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("Firebase write failed: " + res.status);
-      return res.json();
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
-    // Hourly GMT Salawat Reminder (auto-dismisses after 6s)
     let lastSalawatHourKey = "";
     function showSalawatReminder() {
       const el = document.getElementById("salawatToast");
-      if (!el) return;
       el.textContent = "🍏🍓 اللهم صلّ وسلم على نبينا محمد — تذكير كل ساعة (GMT)";
       el.classList.add("show");
-      clearTimeout(showSalawatReminder._timer);
-      showSalawatReminder._timer = setTimeout(() => {
-        el.classList.remove("show");
-      }, 6000);
+      clearTimeout(showSalawatReminder._t);
+      showSalawatReminder._t = setTimeout(() => el.classList.remove("show"), 6000);
     }
-    function checkHourlyGmtSalawat() {
+    setInterval(() => {
       const now = new Date();
-      const utcHour = now.getUTCHours();
-      const utcMinute = now.getUTCMinutes();
-      const utcDateKey = `${now.getUTCFullYear()}-${now.getUTCMonth() + 1}-${now.getUTCDate()}-${utcHour}`;
-      if (utcMinute === 0 && lastSalawatHourKey !== utcDateKey) {
-        lastSalawatHourKey = utcDateKey;
-        showSalawatReminder();
-      }
-    }
-    setInterval(checkHourlyGmtSalawat, 20000);
+      const key = `${now.getUTCFullYear()}-${now.getUTCMonth()+1}-${now.getUTCDate()}-${now.getUTCHours()}`;
+      if (now.getUTCMinutes() === 0 && lastSalawatHourKey !== key) { lastSalawatHourKey = key; showSalawatReminder(); }
+    }, 20000);
 
-    // Ringtone using Web Audio API
-    function playRingBeep() {
+    function playWhatsAppTone() {
       try {
         ringAudioCtx = ringAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ringAudioCtx.createOscillator();
-        const gain = ringAudioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = 660;
-        gain.gain.value = 0.08;
-        osc.connect(gain); gain.connect(ringAudioCtx.destination);
-        osc.start();
-        setTimeout(() => { osc.stop(); osc.disconnect(); }, 350);
+        if (ringAudioCtx.state === "suspended") ringAudioCtx.resume();
+        const now = ringAudioCtx.currentTime;
+        [{ freq: 880, start: 0, dur: 0.22 }, { freq: 1174.66, start: 0.26, dur: 0.34 }].forEach(n => {
+          const osc = ringAudioCtx.createOscillator(), gain = ringAudioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.freq, now + n.start);
+          gain.gain.setValueAtTime(0.001, now + n.start);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + n.start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
+          osc.connect(gain); gain.connect(ringAudioCtx.destination);
+          osc.start(now + n.start); osc.stop(now + n.start + n.dur + 0.02);
+        });
       } catch (_) {}
     }
-    function startRingLoop() {
-      if (ringTimer) return;
-      playRingBeep();
-      ringTimer = setInterval(playRingBeep, 1800);
-    }
-    function stopRingLoop() {
-      clearInterval(ringTimer);
-      ringTimer = null;
+    function startRingLoop() { if (ringTimer) return; playWhatsAppTone(); ringTimer = setInterval(playWhatsAppTone, 2400); }
+    function stopRingLoop() { clearInterval(ringTimer); ringTimer = null; }
+
+    function toggleEmojiBar() { document.getElementById("emojiBar").classList.toggle("open"); }
+    function insertEmoji(emoji) {
+      const inp = document.getElementById("msgInput");
+      const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? inp.value.length;
+      inp.value = inp.value.slice(0, s) + emoji + inp.value.slice(e);
+      inp.focus(); inp.setSelectionRange(s + emoji.length, s + emoji.length);
     }
 
-    async function syncMessages() {
-      if (isSendingMessage) return;
-      const statusEl = document.getElementById("syncStatus");
+    async function markRoomRead() { if (currentUser) { try { await fbPut(`${ROOM_READ_PATH}/${currentUser.name}`, Date.now()); } catch (_) {} } }
+
+    async function syncAll() {
+      if (!currentUser) return;
       try {
-        const res = await fetch(fbUrl(ROOM_MESSAGES_PATH), { cache: "no-store" });
-        if (!res.ok) throw new Error("err");
-        const remote = await res.json();
-        if (statusEl) statusEl.textContent = "متصل بـ Firebase ✓";
-        const remoteArr = Array.isArray(remote) ? remote.filter(Boolean) : (remote && typeof remote === "object" ? Object.values(remote).filter(Boolean) : []);
-        const map = new Map();
-        remoteArr.forEach(m => map.set(m.id, m));
-        messages.forEach(m => { if (m._pending && !map.has(m.id)) map.set(m.id, m); });
-        messages = Array.from(map.values()).sort((a, b) => (a.time || 0) - (b.time || 0));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-        if (document.getElementById("chatScreen").classList.contains("active")) renderMessages();
-      } catch (_) {
-        if (statusEl) statusEl.textContent = "تحقق من Rules في Firebase";
-      }
+        const [mRes, rRes, cRes, tRes] = await Promise.all([
+          fetch(fbUrl(ROOM_MESSAGES_PATH), { cache: "no-store" }),
+          fetch(fbUrl(ROOM_READ_PATH), { cache: "no-store" }),
+          fetch(fbUrl(ROOM_CALLS_PATH), { cache: "no-store" }),
+          fetch(fbUrl(ROOM_GAME_TABLE_PATH), { cache: "no-store" })
+        ]);
+        if (mRes.ok && !isSending) {
+          const remote = await mRes.json();
+          const arr = Array.isArray(remote) ? remote.filter(Boolean) : (remote && typeof remote === "object" ? Object.values(remote).filter(Boolean) : []);
+          const map = new Map();
+          arr.forEach(m => map.set(m.id, m));
+          messages.forEach(m => { if (m._pending && !map.has(m.id)) map.set(m.id, m); });
+          messages = Array.from(map.values()).sort((a, b) => (a.time || 0) - (b.time || 0));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+        }
+        if (rRes.ok) readState = (await rRes.json()) || {};
+        if (document.getElementById("chatScreen").classList.contains("active")) { renderMessages(); markRoomRead(); }
+
+        if (cRes.ok) {
+          const cData = await cRes.json();
+          const list = cData ? Object.values(cData).filter(Boolean).sort((a, b) => b.time - a.time) : [];
+          renderCallLog(list);
+          if (activeCallId) {
+            const mine = list.find(c => c.id === activeCallId);
+            if (mine && mine.status === "accepted") { stopRingLoop(); document.getElementById("callStatus").textContent = "متصل الآن (صوت فقط)"; }
+            else if (mine && (mine.status === "rejected" || mine.status === "ended")) { stopRingLoop(); document.getElementById("callStatus").textContent = "انتهت المكالمة"; setTimeout(() => endCall(true), 900); }
+          }
+          const inc = list.find(c => c.status === "ringing" && c.callee === currentUser.name);
+          if (inc && !activeCallId) { incomingCall = inc; showBanner(`مكالمة واردة من ${inc.caller}`, "مكالمة صوتية ترن الآن..."); startRingLoop(); }
+          else if (!inc && incomingCall) { incomingCall = null; hideBanner(); stopRingLoop(); }
+        }
+
+        if (tRes.ok) {
+          const tData = await tRes.json();
+          if (tData) {
+            tableState = tData;
+            if (tableState.status === "invited" && tableState.guest === currentUser.name) { incomingTableInvite = tableState; showBanner(`دعوة طاولة من ${tableState.host}`, "هل تريد الانضمام إلى طاولة الأسئلة؟"); startRingLoop(); }
+            else if (incomingTableInvite && tableState.status !== "invited") { incomingTableInvite = null; hideBanner(); stopRingLoop(); }
+            renderTableUI();
+          }
+        }
+      } catch (_) {}
     }
 
     async function sendText() {
-      const input = document.getElementById("msgInput");
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = "";
-      isSendingMessage = true;
-      const msg = {
-        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        sender: currentUser ? currentUser.name : "سيداحمد",
-        symbol: currentUser ? currentUser.symbol : "🍏",
-        time: Date.now(),
-        type: "text",
-        text,
-        _pending: true
-      };
-      messages.push(msg);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-      renderMessages(true);
+      const inp = document.getElementById("msgInput");
+      const text = inp.value.trim();
+      if (!text || !currentUser) return;
+      inp.value = ""; isSending = true;
+      const msg = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sender: currentUser.name, symbol: currentUser.symbol, time: Date.now(), text, _pending: true };
+      messages.push(msg); localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); renderMessages(true);
       try {
-        const cleanList = messages.map(({ _pending, ...rest }) => rest);
-        await fbPut(ROOM_MESSAGES_PATH, cleanList);
-        messages = cleanList;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-      } catch (_) {
-        showToast("تعذر حفظ الرسالة في Firebase (تحقق من Rules)");
-      } finally {
-        isSendingMessage = false;
-      }
+        const clean = messages.map(({ _pending, ...r }) => r);
+        await fbPut(ROOM_MESSAGES_PATH, clean);
+        messages = clean; localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+      } catch (_) { showToast("تعذر حفظ الرسالة في Firebase"); } finally { isSending = false; }
+    }
+
+    function openMsgMenu(msgId) {
+      selectedMsgId = msgId;
+      const msg = messages.find(m => m.id === msgId);
+      const isMine = msg && currentUser && msg.sender === currentUser.name;
+      document.getElementById("menuEditBtn").style.display = isMine ? "block" : "none";
+      document.getElementById("menuDeleteBtn").style.display = isMine ? "block" : "none";
+      document.getElementById("msgMenuBackdrop").classList.add("open");
+    }
+    function closeMsgMenu() { selectedMsgId = null; document.querySelectorAll(".msg.pressing").forEach(el => el.classList.remove("pressing")); document.getElementById("msgMenuBackdrop").classList.remove("open"); }
+    async function copySelectedMessage() { const m = messages.find(x => x.id === selectedMsgId); closeMsgMenu(); if (m) { try { await navigator.clipboard.writeText(m.text || ""); showToast("تم النسخ"); } catch (_) {} } }
+    async function editSelectedMessage() {
+      const m = messages.find(x => x.id === selectedMsgId); closeMsgMenu(); if (!m) return;
+      const next = prompt("تعديل الرسالة:", m.text || ""); if (next === null || !next.trim()) return;
+      m.text = next.trim(); m.edited = true; localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); renderMessages();
+      try { await fbPut(ROOM_MESSAGES_PATH, messages.map(({ _pending, ...r }) => r)); showToast("تم التعديل"); } catch (_) {}
+    }
+    async function deleteSelectedMessage() {
+      const id = selectedMsgId; closeMsgMenu();
+      messages = messages.filter(x => x.id !== id); localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); renderMessages();
+      try { await fbPut(ROOM_MESSAGES_PATH, messages.map(({ _pending, ...r }) => r)); showToast("تم الحذف"); } catch (_) {}
     }
 
     function renderMessages(forceBottom = false) {
       const box = document.getElementById("messagesList");
       const nearBottom = forceBottom || (box.scrollHeight - box.scrollTop - box.clientHeight < 120);
       box.innerHTML = "";
-      const myName = currentUser ? currentUser.name : "سيداحمد";
+      const myName = currentUser ? currentUser.name : "";
+      const partnerReadAt = Number(readState[currentUser?.partner] || 0);
       messages.forEach(m => {
+        const isMine = m.sender === myName;
         const div = document.createElement("div");
-        div.className = "msg" + (m.sender === myName ? " mine" : "");
+        div.className = "msg" + (isMine ? " mine" : "");
         const t = new Date(m.time || Date.now()).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-        div.innerHTML = `<div class="msg-sender">${m.symbol || ""} ${escapeHtml(m.sender || "")}</div><div>${escapeHtml(m.text || "")}</div><div class="msg-footer"><span>${t}</span></div>`;
+        const seen = isMine && partnerReadAt >= (m.time || 0);
+        const tickHtml = isMine ? `<span class="read-tick ${seen ? "seen" : ""}">${seen ? "✓✓" : "✓"}</span>` : "";
+        const editedHtml = m.edited ? `<span>معدّلة</span>` : "";
+        div.innerHTML = `<div class="msg-sender">${m.symbol || ""} ${escapeHtml(m.sender || "")}</div><div>${escapeHtml(m.text || "")}</div><div class="msg-footer">${editedHtml}<span>${t}</span>${tickHtml}</div>`;
+        let pressTimer = null;
+        const startPress = () => { clearTimeout(pressTimer); div.classList.add("pressing"); pressTimer = setTimeout(() => openMsgMenu(m.id), 480); };
+        const cancelPress = () => { clearTimeout(pressTimer); div.classList.remove("pressing"); };
+        div.addEventListener("pointerdown", startPress); div.addEventListener("pointerup", cancelPress);
+        div.addEventListener("pointerleave", cancelPress); div.addEventListener("pointercancel", cancelPress);
+        div.addEventListener("contextmenu", (e) => { e.preventDefault(); openMsgMenu(m.id); });
         box.appendChild(div);
       });
       if (nearBottom) requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
     }
 
-    async function syncCalls() {
-      try {
-        const res = await fetch(fbUrl(ROOM_CALLS_PATH), { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        const list = data ? Object.values(data).filter(Boolean).sort((a, b) => b.time - a.time) : [];
-        renderCallLog(list);
-        if (!currentUser) return;
-
-        if (activeCallId) {
-          const mine = list.find(c => c.id === activeCallId);
-          if (mine) {
-            if (mine.status === "accepted") {
-              stopRingLoop();
-              document.getElementById("callStatus").textContent = "متصل الآن (صوت فقط)";
-            } else if (mine.status === "rejected" || mine.status === "ended") {
-              stopRingLoop();
-              document.getElementById("callStatus").textContent = "انتهت المكالمة";
-              setTimeout(() => endCall(true), 900);
-              return;
-            }
-          }
-        }
-
-        const inc = list.find(c => c.status === "ringing" && c.callee === currentUser.name);
-        if (inc && !activeCallId) {
-          incomingCall = inc;
-          showBanner(`مكالمة واردة من ${inc.caller}`, "مكالمة صوتية ترن الآن...");
-          startRingLoop();
-        } else if (!inc && incomingCall) {
-          incomingCall = null;
-          hideBanner();
-          stopRingLoop();
-        }
-      } catch (_) {}
-    }
-
     function renderCallLog(list) {
-      const box = document.getElementById("callLogList");
-      if (!box) return;
+      const box = document.getElementById("callLogList"); if (!box) return;
       if (!list.length) { box.innerHTML = "لا توجد مكالمات بعد."; return; }
       box.innerHTML = list.slice(0, 8).map(c => {
         const t = new Date(c.time).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
@@ -646,172 +590,58 @@
         return `<div class="call-log-item"><span>🍓 ${escapeHtml(c.caller)} ← ${escapeHtml(c.callee)}</span><span>${st} · ${t}</span></div>`;
       }).join("");
     }
-
     async function startVoiceCall() {
-      if (!currentUser) return;
-      activeCallId = "call_" + Date.now();
+      if (!currentUser) return; activeCallId = "call_" + Date.now();
       document.getElementById("callModal").classList.add("active");
       document.getElementById("callPeerName").textContent = `${currentUser.partner} ${currentUser.partnerSymbol}`;
-      document.getElementById("callStatus").textContent = "جاري الرنين...";
-      startRingLoop();
+      document.getElementById("callStatus").textContent = "جاري الرنين..."; startRingLoop();
       try {
-        await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}`, {
-          id: activeCallId, caller: currentUser.name, callee: currentUser.partner, status: "ringing", time: Date.now()
-        });
+        await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}`, { id: activeCallId, caller: currentUser.name, callee: currentUser.partner, status: "ringing", time: Date.now() });
         localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-      } catch (_) {
-        document.getElementById("callStatus").textContent = "تعذر الوصول للميكروفون أو Firebase";
-      }
+      } catch (_) { document.getElementById("callStatus").textContent = "تعذر الوصول للميكروفون أو Firebase"; }
     }
-
     async function endCall(silent = false) {
-      stopRingLoop();
-      if (localStream) localStream.getTracks().forEach(t => t.stop());
-      localStream = null;
-      if (activeCallId && !silent) {
-        try { await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}/status`, "ended"); } catch (_) {}
-      }
-      activeCallId = null;
-      document.getElementById("callModal").classList.remove("active");
+      stopRingLoop(); if (localStream) localStream.getTracks().forEach(t => t.stop()); localStream = null;
+      if (activeCallId && !silent) { try { await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}/status`, "ended"); } catch (_) {} }
+      activeCallId = null; document.getElementById("callModal").classList.remove("active");
     }
 
     async function inviteToTable() {
       if (!currentUser) return;
-      tableState = {
-        host: currentUser.name,
-        guest: currentUser.partner,
-        status: "invited",
-        category: currentCat,
-        question: "",
-        answers: [],
-        time: Date.now()
-      };
-      try {
-        await fbPut(ROOM_GAME_TABLE_PATH, tableState);
-        showToast("تم إرسال دعوة الطاولة للطرف الآخر");
-        renderTableUI();
-      } catch (_) {
-        showToast("تعذر إرسال الدعوة");
-      }
+      tableState = { host: currentUser.name, guest: currentUser.partner, status: "invited", category: currentCat, question: "", answers: [], time: Date.now() };
+      try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); showToast("تم إرسال دعوة الطاولة"); renderTableUI(); } catch (_) { showToast("تعذر إرسال الدعوة"); }
     }
-
-    async function leaveTable() {
-      tableState = { host: null, guest: null, status: "idle", category: currentCat, question: "", answers: [] };
-      try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {}
-      renderTableUI();
-    }
-
-    async function syncTable() {
-      if (!currentUser) return;
-      try {
-        const res = await fetch(fbUrl(ROOM_GAME_TABLE_PATH), { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data) return;
-        tableState = data;
-        if (tableState.status === "invited" && tableState.guest === currentUser.name) {
-          incomingTableInvite = tableState;
-          showBanner(`دعوة طاولة من ${tableState.host}`, "هل تريد الانضمام إلى طاولة الأسئلة؟");
-          startRingLoop();
-        } else if (incomingTableInvite && tableState.status !== "invited") {
-          incomingTableInvite = null;
-          hideBanner();
-          stopRingLoop();
-        }
-        renderTableUI();
-      } catch (_) {}
-    }
-
+    async function leaveTable() { tableState = { host: null, guest: null, status: "idle", category: currentCat, question: "", answers: [] }; try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} renderTableUI(); }
     function renderTableUI() {
-      const bothInTable = tableState.status === "active" && tableState.host && tableState.guest;
-      document.getElementById("tableLockedNotice").style.display = bothInTable ? "none" : "flex";
-      document.getElementById("tableActiveArea").style.display = bothInTable ? "flex" : "none";
-      const statusText = bothInTable
-        ? `الطرفان على الطاولة (${tableState.host} ❤️ ${tableState.guest})`
-        : (tableState.status === "invited" ? `بانتظار قبول ${tableState.guest} للدعوة...` : "حالة الطاولة: غير مفعّلة");
-      document.getElementById("tableStatusText").textContent = statusText;
-      if (bothInTable) {
+      const both = tableState.status === "active" && tableState.host && tableState.guest;
+      document.getElementById("tableLockedNotice").style.display = both ? "none" : "flex";
+      document.getElementById("tableActiveArea").style.display = both ? "flex" : "none";
+      document.getElementById("tableStatusText").textContent = both ? `الطرفان على الطاولة (${tableState.host} ❤️ ${tableState.guest})` : (tableState.status === "invited" ? `بانتظار قبول ${tableState.guest}...` : "حالة الطاولة: غير مفعّلة");
+      if (both) {
         if (tableState.question) document.getElementById("qText").textContent = tableState.question;
         const ans = Array.isArray(tableState.answers) ? tableState.answers : [];
         document.getElementById("gameAnswersList").innerHTML = ans.map(a => `<div class="answer-item"><strong>${escapeHtml(a.sender)}:</strong> ${escapeHtml(a.text)}</div>`).join("");
       }
     }
+    function selectCat(cat, el) { currentCat = cat; document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active")); el.classList.add("active"); }
+    async function nextQuestion() { const list = QUESTIONS[currentCat] || QUESTIONS.romantic; tableState.category = currentCat; tableState.question = list[Math.floor(Math.random() * list.length)]; tableState.answers = []; renderTableUI(); try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} }
+    async function sendGameAnswer() { const inp = document.getElementById("gameAnswerInput"); const text = inp.value.trim(); if (!text) return; inp.value = ""; if (!Array.isArray(tableState.answers)) tableState.answers = []; tableState.answers.push({ sender: currentUser ? currentUser.name : "سيداحمد", text, time: Date.now() }); renderTableUI(); try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} }
 
-    function selectCat(cat, el) {
-      currentCat = cat;
-      document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
-      el.classList.add("active");
-    }
-
-    async function nextQuestion() {
-      const list = QUESTIONS[currentCat] || QUESTIONS.romantic;
-      tableState.category = currentCat;
-      tableState.question = list[Math.floor(Math.random() * list.length)];
-      tableState.answers = [];
-      renderTableUI();
-      try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {}
-    }
-
-    async function sendGameAnswer() {
-      const inp = document.getElementById("gameAnswerInput");
-      const text = inp.value.trim();
-      if (!text) return;
-      inp.value = "";
-      if (!Array.isArray(tableState.answers)) tableState.answers = [];
-      tableState.answers.push({ sender: currentUser ? currentUser.name : "سيداحمد", text, time: Date.now() });
-      renderTableUI();
-      try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {}
-    }
-
-    function showBanner(title, sub) {
-      document.getElementById("bannerTitle").textContent = title;
-      document.getElementById("bannerSub").textContent = sub;
-      document.getElementById("incomingBanner").classList.add("active");
-    }
-    function hideBanner() {
-      document.getElementById("incomingBanner").classList.remove("active");
-    }
+    function showBanner(title, sub) { document.getElementById("bannerTitle").textContent = title; document.getElementById("bannerSub").textContent = sub; document.getElementById("incomingBanner").classList.add("active"); }
+    function hideBanner() { document.getElementById("incomingBanner").classList.remove("active"); }
     async function handleBannerAccept() {
-      stopRingLoop();
-      hideBanner();
-      if (incomingCall) {
-        activeCallId = incomingCall.id;
-        incomingCall = null;
-        document.getElementById("callModal").classList.add("active");
-        document.getElementById("callStatus").textContent = "متصل الآن (صوت فقط)";
-        try { await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}/status`, "accepted"); } catch (_) {}
-        try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false }); } catch (_) {}
-      } else if (incomingTableInvite) {
-        incomingTableInvite = null;
-        tableState.status = "active";
-        goScreen("gameScreen");
-        renderTableUI();
-        try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {}
-      }
+      stopRingLoop(); hideBanner();
+      if (incomingCall) { activeCallId = incomingCall.id; incomingCall = null; document.getElementById("callModal").classList.add("active"); document.getElementById("callStatus").textContent = "متصل الآن (صوت فقط)"; try { await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}/status`, "accepted"); } catch (_) {} try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false }); } catch (_) {} }
+      else if (incomingTableInvite) { incomingTableInvite = null; tableState.status = "active"; goScreen("gameScreen"); renderTableUI(); try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} }
     }
     async function handleBannerReject() {
-      stopRingLoop();
-      hideBanner();
-      if (incomingCall) {
-        const id = incomingCall.id; incomingCall = null;
-        try { await fbPut(`${ROOM_CALLS_PATH}/${id}/status`, "rejected"); } catch (_) {}
-      } else if (incomingTableInvite) {
-        incomingTableInvite = null;
-        tableState.status = "rejected";
-        renderTableUI();
-        try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {}
-      }
+      stopRingLoop(); hideBanner();
+      if (incomingCall) { const id = incomingCall.id; incomingCall = null; try { await fbPut(`${ROOM_CALLS_PATH}/${id}/status`, "rejected"); } catch (_) {} }
+      else if (incomingTableInvite) { incomingTableInvite = null; tableState.status = "rejected"; renderTableUI(); try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} }
     }
 
-    function toggleMute() {
-      isMuted = !isMuted;
-      if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = !isMuted);
-      document.getElementById("btnMic").classList.toggle("active", isMuted);
-    }
-    function toggleSpeaker() {
-      isSpeakerOn = !isSpeakerOn;
-      document.getElementById("btnSpeaker").classList.toggle("active", isSpeakerOn);
-    }
+    function toggleMute() { isMuted = !isMuted; if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = !isMuted); document.getElementById("btnMic").classList.toggle("active", isMuted); }
+    function toggleSpeaker() { isSpeakerOn = !isSpeakerOn; document.getElementById("btnSpeaker").classList.toggle("active", isSpeakerOn); }
 
     function goScreen(id) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -819,16 +649,14 @@
       const showNav = ["homeScreen", "chatScreen", "gameScreen", "settingsScreen"].includes(id);
       document.getElementById("bottomNav").classList.toggle("active", showNav);
       document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.target === id));
-      if (id === "chatScreen") renderMessages(true);
+      if (id === "chatScreen") { renderMessages(true); markRoomRead(); }
       if (id === "gameScreen") renderTableUI();
     }
 
     document.getElementById("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const norm = normalizeAr(document.getElementById("codeInput").value);
-      let key = null;
-      if (norm === normalizeAr("هدى") || norm === normalizeAr("فراولة")) key = "هدى";
-      else if (norm === normalizeAr("سيداحمد")) key = "سيداحمد";
+      const key = (norm === normalizeAr("هدى") || norm === normalizeAr("فراولة")) ? "هدى" : (norm === normalizeAr("سيداحمد") ? "سيداحمد" : null);
       if (!key) { document.getElementById("loginError").textContent = "استخدم: هدى أو سيداحمد"; return; }
       currentUser = PROFILES[key];
       document.getElementById("homeAvatar").textContent = currentUser.symbol;
@@ -838,19 +666,14 @@
       document.getElementById("partnerAvatar").textContent = currentUser.partnerSymbol;
       document.getElementById("partnerName").textContent = `${currentUser.partner} ${currentUser.partnerSymbol}`;
       clearInterval(pollTimer);
-      pollTimer = setInterval(() => { syncMessages(); syncCalls(); syncTable(); }, 2000);
-      syncMessages(); syncCalls(); syncTable();
+      pollTimer = setInterval(syncAll, 2000);
+      syncAll();
       goScreen(currentUser.isHuda ? "welcomeScreen" : "homeScreen");
     });
 
-    function logout() {
-      currentUser = null;
-      stopRingLoop();
-      clearInterval(pollTimer);
-      goScreen("loginScreen");
-    }
+    function logout() { currentUser = null; stopRingLoop(); clearInterval(pollTimer); goScreen("loginScreen"); }
     function setTheme(theme) { document.body.setAttribute("data-theme", theme); }
-    function escapeHtml(str) { return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s])); }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
   </script>
 </body>
 </html>
