@@ -20,21 +20,20 @@
       --mine: #ffe4ec;
       --other: #ffffff;
       --shadow: 0 12px 30px rgba(225, 29, 72, 0.12);
-      --bg-overlay: rgba(255, 243, 247, 0.72);
+      --chat-wallpaper: radial-gradient(circle at 20% 20%, rgba(255, 228, 236, 0.85), transparent 55%), radial-gradient(circle at 80% 80%, rgba(255, 194, 214, 0.55), transparent 55%), var(--chat-bg);
     }
 
     body[data-theme="dark"] {
       --bg: #1b0f14; --card: #28161e; --pink: #fb7185; --pink-dark: #e11d48;
       --pink-soft: #3d1e2b; --ink: #fff1f5; --muted: #d6a8b8; --border: #52293a;
       --chat-bg: #201218; --mine: #4a1f31; --other: #311b25;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45); --bg-overlay: rgba(27, 15, 20, 0.76);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     body[data-theme="light"] {
       --bg: #fdf8fa; --card: #ffffff; --pink: #db2777; --pink-dark: #be185d;
       --pink-soft: #fce7f3; --ink: #1f1720; --muted: #6b5b66; --border: #ebd4e0;
       --chat-bg: #faf6f8; --mine: #fce7f3; --other: #ffffff;
-      --bg-overlay: rgba(253, 248, 250, 0.72);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -51,18 +50,20 @@
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 3px; background: var(--pink-soft); border: 1.5px solid var(--pink);
       border-radius: 14px; padding: 6px 10px; min-width: 58px; color: var(--pink-dark);
-      font-family: inherit; cursor: pointer; transition: transform 0.12s ease;
+      font-family: inherit; cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
     }
     .strawberry-btn:active { transform: scale(0.95); }
     .strawberry-btn .icon { font-size: 20px; line-height: 1; }
     .strawberry-btn .label { font-size: 11px; font-weight: 800; color: var(--pink-dark); line-height: 1.1; white-space: nowrap; }
     .strawberry-btn.active { background: var(--pink); }
     .strawberry-btn.active .label { color: #fff; }
+    .strawberry-btn.recording { background: #be123c; border-color: #be123c; animation: pulseRec 1s infinite; }
+    .strawberry-btn.recording .label { color: #fff; }
+    @keyframes pulseRec { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
     .login-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px; gap: 16px; background: radial-gradient(circle at top, #ffd6e4 0%, var(--bg) 60%); }
     .hero-card { background: var(--card); border: 2px solid var(--border); border-radius: 28px; padding: 24px 20px; text-align: center; box-shadow: var(--shadow); }
     .avatar-badge { width: 76px; height: 76px; margin: 0 auto 10px; border-radius: 50%; background: var(--pink-soft); border: 3px solid var(--pink); display: grid; place-items: center; font-size: 38px; }
-    .poem-box { margin: 14px 0; padding: 14px; border-radius: 18px; background: var(--pink-soft); color: var(--ink); font-size: 14px; line-height: 1.9; font-weight: 700; }
     .input { width: 100%; padding: 13px 15px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--card); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; outline: none; }
     .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 16px; background: var(--pink); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(225, 29, 72, 0.25); }
     .btn.secondary { background: var(--pink-soft); color: var(--pink-dark); box-shadow: none; }
@@ -78,23 +79,49 @@
     .home-grid { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .couple-banner { background: var(--card); border: 2px solid var(--border); border-radius: 24px; padding: 20px; text-align: center; box-shadow: var(--shadow); }
     .menu-btn { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--border); font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer; }
-    .call-log-card { background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 12px 14px; }
-    .call-log-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 700; }
-    .call-log-item:last-child { border-bottom: none; }
 
-    .chat-messages { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; background-color: var(--chat-bg); max-height: calc(100dvh - 235px); }
+    .chat-messages {
+      flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      overflow-y: auto; background: var(--chat-wallpaper);
+      background-size: cover; background-position: center;
+      max-height: calc(100dvh - 245px);
+    }
     .msg {
       max-width: 82%; padding: 9px 12px; border-radius: 18px; background: var(--other);
       border: 1px solid var(--border); align-self: flex-start; font-size: 15px; font-weight: 700;
       line-height: 1.5; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
     }
     .msg.mine { background: var(--mine); align-self: flex-end; }
     .msg.pressing { transform: scale(0.97); box-shadow: 0 0 0 2px var(--pink); }
     .msg-sender { font-size: 11px; font-weight: 800; color: var(--pink-dark); margin-bottom: 3px; }
     .msg-footer { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 4px; }
-    .read-tick { font-weight: 800; letter-spacing: -1px; }
+    .read-tick { font-weight: 800; letter-spacing: -1px; color: var(--muted); }
+    .read-tick.delivered { color: #64748b; }
     .read-tick.seen { color: #0284c7; }
+
+    .voice-player {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border); border-radius: 14px; padding: 6px 10px; min-width: 190px;
+    }
+    body[data-theme="dark"] .voice-player { background: rgba(0, 0, 0, 0.25); }
+    .voice-play-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: var(--pink); color: #fff; font-size: 14px; font-weight: 800;
+      cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .voice-track { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .voice-seek { width: 100%; accent-color: var(--pink); cursor: pointer; height: 4px; margin: 0; }
+    .voice-meta { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: var(--muted); }
+
+    .rec-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 10px; border-radius: 14px; background: #ffe4e6; color: #be123c;
+      font-size: 12px; font-weight: 800;
+    }
+    .rec-bar.active { display: flex; }
 
     .emoji-bar { display: none; flex-wrap: wrap; gap: 6px; padding: 6px; background: var(--bg); border-radius: 14px; border: 1px solid var(--border); }
     .emoji-bar.open { display: flex; }
@@ -104,36 +131,12 @@
     .composer-row { display: flex; align-items: center; gap: 6px; }
     .composer input[type="text"] { flex: 1; min-width: 0; padding: 11px 13px; border-radius: 18px; border: 1.5px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 700; outline: none; }
 
-    .game-wrap { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .table-status-box { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; }
-    .cat-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .cat-pill { padding: 10px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--card); color: var(--ink); font-family: inherit; font-weight: 800; cursor: pointer; }
-    .cat-pill.active { background: var(--pink); color: #fff; border-color: var(--pink); }
-    .question-card { background: var(--card); border: 2px solid var(--border); border-radius: 24px; padding: 20px 16px; min-height: 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; box-shadow: var(--shadow); }
-    .answers-list { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; }
-    .answer-item { background: var(--pink-soft); border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 700; }
-
-    .incoming-banner {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 456px;
-      background: #2b1920; color: #fff; border: 2px solid var(--pink);
-      border-radius: 22px; padding: 14px 16px; z-index: 95;
-      display: none; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.35);
-    }
-    .incoming-banner.active { display: flex; }
-
     .salawat-toast {
       position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-16px); opacity: 0; pointer-events: none;
       z-index: 130; background: #2b1920; color: #fff; border: 2px solid #fb7185; border-radius: 18px;
       padding: 12px 18px; font-size: 14px; font-weight: 800; transition: 0.25s ease; max-width: calc(100% - 28px); text-align: center;
     }
     .salawat-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .call-modal { position: fixed; inset: 0; background: #160a10; color: #fff; display: none; flex-direction: column; justify-content: space-between; padding: 28px 20px; z-index: 80; text-align: center; }
-    .call-modal.active { display: flex; }
-    .call-avatar-big { width: 120px; height: 120px; border-radius: 50%; background: #3d1e2b; border: 3px solid var(--pink); display: grid; place-items: center; font-size: 58px; margin: 0 auto 14px; }
-    .call-controls-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
     .msg-menu-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px; }
     .msg-menu-backdrop.open { display: flex; }
@@ -142,13 +145,20 @@
     .msg-menu-btn.danger { background: #ffe4e6; color: #be123c; }
 
     .settings-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .setting-box { background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 14px; font-weight: 700; }
-    .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .setting-box { background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 14px; font-weight: 700; display: flex; flex-direction: column; gap: 10px; }
+    .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .wallpaper-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .wp-card {
+      border: 2px solid var(--border); border-radius: 16px; padding: 14px 8px;
+      text-align: center; font-size: 12px; font-weight: 800; cursor: pointer;
+      color: #2b1920; min-height: 62px; display: flex; align-items: center; justify-content: center;
+    }
+    .wp-card.active { border-color: var(--pink); box-shadow: 0 0 0 2px var(--pink-soft); }
 
     .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; background: #2b1920; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: 0.2s ease; z-index: 125; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--card); border-top: 1px solid var(--border); display: none; grid-template-columns: repeat(4, 1fr); padding: 6px; gap: 6px; z-index: 30; }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--card); border-top: 1px solid var(--border); display: none; grid-template-columns: repeat(3, 1fr); padding: 6px; gap: 6px; z-index: 30; }
     .bottom-nav.active { display: grid; }
     .nav-item { border: 1.5px solid var(--border); background: var(--pink-soft); color: var(--pink-dark); border-radius: 14px; padding: 6px 4px; font-family: inherit; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
     .nav-item.active { background: var(--pink); color: #fff; border-color: var(--pink); }
@@ -157,30 +167,13 @@
 <body data-theme="pink">
   <div id="salawatToast" class="salawat-toast" aria-live="polite"></div>
 
-  <div id="incomingBanner" class="incoming-banner">
-    <div>
-      <div style="font-size:15px;font-weight:800" id="bannerTitle">تنبيه 🍓</div>
-      <div style="font-size:12px;opacity:0.85" id="bannerSub">...</div>
-    </div>
-    <div style="display:flex;gap:8px">
-      <button type="button" class="strawberry-btn" onclick="handleBannerAccept()">
-        <span class="icon">🍓</span>
-        <span class="label">قبول</span>
-      </button>
-      <button type="button" class="strawberry-btn" onclick="handleBannerReject()">
-        <span class="icon">🍏</span>
-        <span class="label">رفض</span>
-      </button>
-    </div>
-  </div>
-
   <div class="app-shell">
     <section id="loginScreen" class="screen active">
       <div class="login-wrap">
         <div class="hero-card">
           <div class="avatar-badge">🍓</div>
           <h1 style="margin:0;color:var(--pink-dark)">فراولة</h1>
-          <form id="loginForm" style="display:flex;flex-direction:column;gap:10px">
+          <form id="loginForm" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
             <input id="codeInput" class="input" type="text" placeholder="أدخل الرمز (هدى أو سيداحمد)" autocomplete="off" required />
             <button class="btn" type="submit">دخول</button>
           </form>
@@ -194,7 +187,7 @@
         <div class="avatar-badge" style="width:104px;height:104px;font-size:52px">🙈</div>
         <h2 class="welcome-title">عروصنا شحالك 🙈🍓</h2>
         <p class="welcome-sub">أهلاً بكِ يا فراولتنا الغالية.</p>
-        <button class="btn" style="max-width:260px" onclick="goScreen('homeScreen')">دخول إلى المحادثة</button>
+        <button class="btn" style="max-width:260px" onclick="goScreen('chatScreen')">دخول إلى المحادثة</button>
       </div>
     </section>
 
@@ -218,13 +211,7 @@
           <div style="font-weight:800;font-size:18px;margin-top:6px">سيداحمد ❤️ هدى</div>
         </div>
         <button class="menu-btn" onclick="goScreen('chatScreen')"><span>🍓 الدردشة</span><span>←</span></button>
-        <button class="menu-btn" onclick="startVoiceCall()"><span>🍓 مكالمة صوتية</span><span>←</span></button>
-        <button class="menu-btn" onclick="goScreen('gameScreen')"><span>🍓 طاولة الأسئلة</span><span>←</span></button>
-        <button class="menu-btn" onclick="goScreen('settingsScreen')"><span>🍓 الإعدادات</span><span>←</span></button>
-        <div class="call-log-card">
-          <div style="font-weight:800;font-size:14px;color:var(--pink-dark);margin-bottom:6px">سجل المكالمات الصوتية</div>
-          <div id="callLogList" style="font-size:13px;color:var(--muted);font-weight:700">لا توجد مكالمات بعد.</div>
-        </div>
+        <button class="menu-btn" onclick="goScreen('settingsScreen')"><span>🍓 الإعدادات والخلفية</span><span>←</span></button>
       </div>
     </section>
 
@@ -241,15 +228,22 @@
             <div style="font-size:11px;color:var(--muted);font-weight:700" id="syncStatus">متصل بـ Firebase</div>
           </div>
         </div>
-        <button type="button" class="strawberry-btn" onclick="startVoiceCall()">
-          <span class="icon">🍓</span>
-          <span class="label">اتصال</span>
+        <button type="button" class="strawberry-btn" onclick="goScreen('settingsScreen')">
+          <span class="icon">🎨</span>
+          <span class="label">الخلفية</span>
         </button>
       </div>
 
       <div id="messagesList" class="chat-messages"></div>
 
       <div class="composer">
+        <div id="recBar" class="rec-bar">
+          <span id="recTimerText">جاري تسجيل الفويس... 00:00</span>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn secondary" style="padding:4px 10px;font-size:12px" onclick="cancelVoiceRecording()">إلغاء</button>
+            <button type="button" class="btn" style="padding:4px 12px;font-size:12px" onclick="finishVoiceRecording()">إرسال الفويس</button>
+          </div>
+        </div>
         <div id="emojiBar" class="emoji-bar">
           <button type="button" class="emoji-chip" onclick="insertEmoji('🍓')">🍓</button>
           <button type="button" class="emoji-chip" onclick="insertEmoji('🍏')">🍏</button>
@@ -267,6 +261,10 @@
             <span class="icon">😊</span>
             <span class="label">إيموجي</span>
           </button>
+          <button type="button" class="strawberry-btn" id="voiceBtn" onclick="toggleVoiceRecording()">
+            <span class="icon">🎤</span>
+            <span class="label">فويس</span>
+          </button>
           <input id="msgInput" type="text" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendText();}" />
           <button type="button" class="strawberry-btn active" onclick="sendText()">
             <span class="icon">🍓</span>
@@ -276,77 +274,36 @@
       </div>
     </section>
 
-    <section id="gameScreen" class="screen">
-      <div class="topbar">
-        <div class="user-meta">
-          <button type="button" class="strawberry-btn" onclick="goScreen('homeScreen')">
-            <span class="icon">🍓</span>
-            <span class="label">رجوع</span>
-          </button>
-          <div style="font-weight:800">طاولة الأسئلة 🍓</div>
-        </div>
-        <button type="button" class="strawberry-btn active" onclick="inviteToTable()">
-          <span class="icon">🍓</span>
-          <span class="label">دعوة للطاولة</span>
-        </button>
-      </div>
-
-      <div class="game-wrap">
-        <div class="table-status-box">
-          <span id="tableStatusText">حالة الطاولة: غير مفعّلة</span>
-          <button type="button" class="strawberry-btn" onclick="leaveTable()">
-            <span class="icon">🍏</span>
-            <span class="label">مغادرة</span>
-          </button>
-        </div>
-
-        <div id="tableLockedNotice" class="question-card">
-          <div style="font-size:16px;font-weight:800;color:var(--pink-dark)">لا يمكن طرح الأسئلة قبل دخول الطرفين إلى الطاولة</div>
-          <div style="font-size:13px;color:var(--muted);font-weight:700;margin-top:8px">اضغط «دعوة للطاولة» ليظهر طلب الانضمام للطرف الآخر.</div>
-        </div>
-
-        <div id="tableActiveArea" style="display:none;flex-direction:column;gap:12px">
-          <div class="cat-pills">
-            <button class="cat-pill active" data-cat="romantic" onclick="selectCat('romantic', this)">رومانسي</button>
-            <button class="cat-pill" data-cat="bold" onclick="selectCat('bold', this)">جريء</button>
-            <button class="cat-pill" data-cat="funny" onclick="selectCat('funny', this)">مضحك</button>
-            <button class="cat-pill" data-cat="challenge" onclick="selectCat('challenge', this)">تحدي</button>
-          </div>
-          <div class="question-card">
-            <div id="qCategory" style="font-size:12px;font-weight:800;color:var(--pink);margin-bottom:8px">سؤال</div>
-            <div id="qText" style="font-size:18px;font-weight:800;line-height:1.6">اضغط «سحب سؤال»</div>
-          </div>
-          <button class="btn" onclick="nextQuestion()">سحب سؤال</button>
-          <div style="display:flex;gap:8px;align-items:center">
-            <input id="gameAnswerInput" class="input" type="text" placeholder="اكتب جوابك على الطاولة..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendGameAnswer();}" />
-            <button type="button" class="strawberry-btn active" onclick="sendGameAnswer()">
-              <span class="icon">🍓</span>
-              <span class="label">إرسال</span>
-            </button>
-          </div>
-          <div class="answers-list" id="gameAnswersList"></div>
-        </div>
-      </div>
-    </section>
-
     <section id="settingsScreen" class="screen">
       <div class="topbar">
         <div class="user-meta">
-          <button type="button" class="strawberry-btn" onclick="goScreen('homeScreen')">
+          <button type="button" class="strawberry-btn" onclick="goScreen('chatScreen')">
             <span class="icon">🍓</span>
             <span class="label">رجوع</span>
           </button>
-          <div style="font-weight:800">الإعدادات والمظهر</div>
+          <div style="font-weight:800">الإعدادات وخلفية المراسلة</div>
         </div>
       </div>
       <div class="settings-list">
         <div class="setting-box">
-          <div style="font-weight:800">المظهر</div>
+          <div style="font-weight:800">المظهر العام</div>
           <div class="theme-row">
             <button class="btn secondary" onclick="setTheme('light')">فاتح</button>
             <button class="btn secondary" onclick="setTheme('pink')">وردي</button>
             <button class="btn secondary" onclick="setTheme('dark')">داكن</button>
           </div>
+        </div>
+        <div class="setting-box">
+          <div style="font-weight:800">خلفية المراسلة</div>
+          <div class="wallpaper-grid" id="wallpaperGrid">
+            <div class="wp-card" data-wp="pink-mist" style="background:linear-gradient(135deg,#ffe4ec,#fff7fa)" onclick="setWallpaper('pink-mist')">فراولة ناعم</div>
+            <div class="wp-card" data-wp="berry-sunset" style="background:linear-gradient(135deg,#fbcfe8,#fde68a)" onclick="setWallpaper('berry-sunset')">غروب وردي</div>
+            <div class="wp-card" data-wp="mint-apple" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4)" onclick="setWallpaper('mint-apple')">تفاح أخضر</div>
+            <div class="wp-card" data-wp="lavender" style="background:linear-gradient(135deg,#ede9fe,#fae8ff)" onclick="setWallpaper('lavender')">لافندر</div>
+            <div class="wp-card" data-wp="midnight" style="background:linear-gradient(135deg,#1f1024,#3b1328);color:#fff" onclick="setWallpaper('midnight')">ليل عنابي</div>
+            <div class="wp-card" data-wp="custom" style="background:var(--pink-soft)" onclick="document.getElementById('wpFileInput').click()">صورة من هاتفي</div>
+          </div>
+          <input id="wpFileInput" type="file" accept="image/*" style="display:none" onchange="handleWallpaperUpload(event)" />
         </div>
         <div class="setting-box">
           <button class="btn secondary" onclick="logout()">تسجيل الخروج</button>
@@ -356,28 +313,14 @@
 
     <nav id="bottomNav" class="bottom-nav">
       <button class="nav-item" data-target="chatScreen" onclick="goScreen('chatScreen')"><span>🍓</span><span>الدردشة</span></button>
-      <button class="nav-item" data-target="gameScreen" onclick="goScreen('gameScreen')"><span>🍓</span><span>الطاولة</span></button>
       <button class="nav-item" data-target="homeScreen" onclick="goScreen('homeScreen')"><span>🍓</span><span>الرئيسية</span></button>
-      <button class="nav-item" data-target="settingsScreen" onclick="goScreen('settingsScreen')"><span>🍓</span><span>الإعدادات</span></button>
+      <button class="nav-item" data-target="settingsScreen" onclick="goScreen('settingsScreen')"><span>🎨</span><span>الخلفية</span></button>
     </nav>
-  </div>
-
-  <div id="callModal" class="call-modal">
-    <div>
-      <div class="call-avatar-big">🍓</div>
-      <div id="callPeerName" style="font-size:22px;font-weight:800">فراولة</div>
-      <div id="callStatus" style="font-size:14px;font-weight:700;opacity:0.85;margin-top:6px">جاري الرنين...</div>
-    </div>
-    <div class="call-controls-row">
-      <button type="button" class="strawberry-btn" id="btnMic" onclick="toggleMute()"><span class="icon">🍓</span><span class="label">المايك</span></button>
-      <button type="button" class="strawberry-btn" id="btnSpeaker" onclick="toggleSpeaker()"><span class="icon">🍏</span><span class="label">مكبر الصوت</span></button>
-      <button type="button" class="strawberry-btn active" onclick="endCall()"><span class="icon">🍓</span><span class="label">إغلاق</span></button>
-    </div>
   </div>
 
   <div id="msgMenuBackdrop" class="msg-menu-backdrop" onclick="if(event.target===this)closeMsgMenu()">
     <div class="msg-menu">
-      <button type="button" class="msg-menu-btn" onclick="copySelectedMessage()">نسخ الرسالة</button>
+      <button type="button" class="msg-menu-btn" id="menuCopyBtn" onclick="copySelectedMessage()">نسخ الرسالة</button>
       <button type="button" class="msg-menu-btn" id="menuEditBtn" onclick="editSelectedMessage()">تعديل الرسالة</button>
       <button type="button" class="msg-menu-btn danger" id="menuDeleteBtn" onclick="deleteSelectedMessage()">حذف الرسالة</button>
       <button type="button" class="msg-menu-btn" onclick="closeMsgMenu()">إلغاء</button>
@@ -390,9 +333,16 @@
     const FIREBASE_DB = "https://farawle-5106d-default-rtdb.firebaseio.com";
     const ROOM_MESSAGES_PATH = "rooms/farawla/messages";
     const ROOM_READ_PATH = "rooms/farawla/readState";
-    const ROOM_CALLS_PATH = "rooms/farawla/calls";
-    const ROOM_GAME_TABLE_PATH = "rooms/farawla/gameTable";
-    const STORAGE_KEY = "strawberry_chat_messages_v1";
+    const STORAGE_KEY = "strawberry_chat_messages_v2";
+    const WP_KEY = "strawberry_chat_wallpaper_v1";
+
+    const WALLPAPERS = {
+      "pink-mist": "radial-gradient(circle at 20% 20%, rgba(255, 228, 236, 0.9), transparent 55%), linear-gradient(180deg, #fff5f8, #ffeef4)",
+      "berry-sunset": "linear-gradient(160deg, #fce7f3 0%, #ffedd5 55%, #fef3c7 100%)",
+      "mint-apple": "linear-gradient(160deg, #dcfce7 0%, #ecfdf5 60%, #f0fdfa 100%)",
+      "lavender": "linear-gradient(160deg, #ede9fe 0%, #f5f3ff 55%, #fae8ff 100%)",
+      "midnight": "radial-gradient(circle at 50% 15%, rgba(251, 113, 133, 0.22), transparent 55%), linear-gradient(180deg, #1b0f14, #2c1420)"
+    };
 
     const PROFILES = {
       "هدى": { name: "هدى", role: "فراولة", symbol: "🍓", partner: "سيداحمد", partnerSymbol: "🍏", isHuda: true },
@@ -400,32 +350,41 @@
       "سيداحمد": { name: "سيداحمد", role: "سيداحمد", symbol: "🍏", partner: "هدى", partnerSymbol: "🍓", isHuda: false }
     };
 
-    const QUESTIONS = {
-      romantic: ["ما أكثر تفصيل صغير فيّ يجعلك تبتسم تلقائياً؟", "لو التقينا الآن بدون هاتف، ما أول جملة ستقولها؟", "ما أجمل ذكرى تتخيلها لمستقبلنا معاً؟"],
-      bold: ["ما أكثر سؤال كنت تخجل أن تسأله لي من قبل؟", "اذكر صفة واحدة فيّ تمنيت أن تتغير أو تزيد."],
-      funny: ["لو تحولتُ إلى قطة لمدة يوم، ماذا ستفعل بي؟", "من فينا ينام أولاً لو بدأنا فيلماً طويلاً؟"],
-      challenge: ["أرسل فويس لمدة 10 ثوانٍ تقول فيه اسمي بأهدأ نبرة.", "اكتب ثلاث كلمات تصفني بها الآن دون تفكير."]
-    };
+    let currentUser = null;
+    let messages = loadLocalMessages();
+    let readState = {};
+    let selectedMsgId = null;
+    let isSending = false;
+    let pollTimer = null;
 
-    let currentUser = null, messages = loadLocalMessages(), readState = {}, selectedMsgId = null;
-    let isSending = false, pollTimer = null, ringTimer = null, ringAudioCtx = null;
-    let activeCallId = null, incomingCall = null, incomingTableInvite = null;
-    let tableState = { host: null, guest: null, status: "idle", category: "romantic", question: "", answers: [] };
-    let currentCat = "romantic", localStream = null, isMuted = false, isSpeakerOn = false;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recStartTime = 0;
+    let recTimer = null;
+    let isRecording = false;
+    let activeAudioEl = null;
+    let activeAudioMsgId = null;
 
     function normalizeAr(s) { return (s || "").trim().replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, ""); }
     function loadLocalMessages() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } }
     function fbUrl(path) { return `${FIREBASE_DB.replace(/\/+$/, "")}/${path}.json`; }
+
     async function fbPut(path, data) {
       const res = await fetch(fbUrl(path), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       if (!res.ok) throw new Error("write error");
       return res.json();
     }
+
+    async function fbDelete(path) {
+      const res = await fetch(fbUrl(path), { method: "DELETE" });
+      if (!res.ok) throw new Error("delete error");
+    }
+
     function showToast(text) {
       const el = document.getElementById("toast");
       el.textContent = text; el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
     let lastSalawatHourKey = "";
@@ -442,25 +401,48 @@
       if (now.getUTCMinutes() === 0 && lastSalawatHourKey !== key) { lastSalawatHourKey = key; showSalawatReminder(); }
     }, 20000);
 
-    function playWhatsAppTone() {
-      try {
-        ringAudioCtx = ringAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        if (ringAudioCtx.state === "suspended") ringAudioCtx.resume();
-        const now = ringAudioCtx.currentTime;
-        [{ freq: 880, start: 0, dur: 0.22 }, { freq: 1174.66, start: 0.26, dur: 0.34 }].forEach(n => {
-          const osc = ringAudioCtx.createOscillator(), gain = ringAudioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(n.freq, now + n.start);
-          gain.gain.setValueAtTime(0.001, now + n.start);
-          gain.gain.exponentialRampToValueAtTime(0.12, now + n.start + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
-          osc.connect(gain); gain.connect(ringAudioCtx.destination);
-          osc.start(now + n.start); osc.stop(now + n.start + n.dur + 0.02);
-        });
-      } catch (_) {}
+    function setWallpaper(key, customDataUrl = null) {
+      const root = document.documentElement;
+      if (key === "custom" && customDataUrl) {
+        root.style.setProperty("--chat-wallpaper", `url("${customDataUrl}")`);
+        localStorage.setItem(WP_KEY, JSON.stringify({ type: "custom", data: customDataUrl }));
+      } else {
+        const bg = WALLPAPERS[key] || WALLPAPERS["pink-mist"];
+        root.style.setProperty("--chat-wallpaper", bg);
+        localStorage.setItem(WP_KEY, JSON.stringify({ type: "preset", key }));
+      }
+      document.querySelectorAll(".wp-card").forEach(c => c.classList.toggle("active", c.dataset.wp === key));
+      showToast("تم تغيير خلفية المراسلة");
     }
-    function startRingLoop() { if (ringTimer) return; playWhatsAppTone(); ringTimer = setInterval(playWhatsAppTone, 2400); }
-    function stopRingLoop() { clearInterval(ringTimer); ringTimer = null; }
+
+    function handleWallpaperUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          setWallpaper("custom", canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadSavedWallpaper() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(WP_KEY) || "null");
+        if (!saved) return setWallpaper("pink-mist");
+        if (saved.type === "custom" && saved.data) return setWallpaper("custom", saved.data);
+        setWallpaper(saved.key || "pink-mist");
+      } catch { setWallpaper("pink-mist"); }
+    }
 
     function toggleEmojiBar() { document.getElementById("emojiBar").classList.toggle("open"); }
     function insertEmoji(emoji) {
@@ -470,89 +452,223 @@
       inp.focus(); inp.setSelectionRange(s + emoji.length, s + emoji.length);
     }
 
-    async function markRoomRead() { if (currentUser) { try { await fbPut(`${ROOM_READ_PATH}/${currentUser.name}`, Date.now()); } catch (_) {} } }
+    async function markRoomRead() {
+      if (!currentUser) return;
+      try {
+        const now = Date.now();
+        readState[currentUser.name] = now;
+        await fbPut(`${ROOM_READ_PATH}/${encodeURIComponent(currentUser.name)}`, now);
+      } catch (_) {}
+    }
 
     async function syncAll() {
       if (!currentUser) return;
       try {
-        const [mRes, rRes, cRes, tRes] = await Promise.all([
+        const [mRes, rRes] = await Promise.all([
           fetch(fbUrl(ROOM_MESSAGES_PATH), { cache: "no-store" }),
-          fetch(fbUrl(ROOM_READ_PATH), { cache: "no-store" }),
-          fetch(fbUrl(ROOM_CALLS_PATH), { cache: "no-store" }),
-          fetch(fbUrl(ROOM_GAME_TABLE_PATH), { cache: "no-store" })
+          fetch(fbUrl(ROOM_READ_PATH), { cache: "no-store" })
         ]);
         if (mRes.ok && !isSending) {
           const remote = await mRes.json();
           const arr = Array.isArray(remote) ? remote.filter(Boolean) : (remote && typeof remote === "object" ? Object.values(remote).filter(Boolean) : []);
           const map = new Map();
-          arr.forEach(m => map.set(m.id, m));
+          arr.forEach(m => { if (m && m.id) map.set(m.id, m); });
           messages.forEach(m => { if (m._pending && !map.has(m.id)) map.set(m.id, m); });
           messages = Array.from(map.values()).sort((a, b) => (a.time || 0) - (b.time || 0));
           localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+          document.getElementById("syncStatus").textContent = "متصل بـ Firebase";
         }
         if (rRes.ok) readState = (await rRes.json()) || {};
-        if (document.getElementById("chatScreen").classList.contains("active")) { renderMessages(); markRoomRead(); }
-
-        if (cRes.ok) {
-          const cData = await cRes.json();
-          const list = cData ? Object.values(cData).filter(Boolean).sort((a, b) => b.time - a.time) : [];
-          renderCallLog(list);
-          if (activeCallId) {
-            const mine = list.find(c => c.id === activeCallId);
-            if (mine && mine.status === "accepted") { stopRingLoop(); document.getElementById("callStatus").textContent = "متصل الآن (صوت فقط)"; }
-            else if (mine && (mine.status === "rejected" || mine.status === "ended")) { stopRingLoop(); document.getElementById("callStatus").textContent = "انتهت المكالمة"; setTimeout(() => endCall(true), 900); }
-          }
-          const inc = list.find(c => c.status === "ringing" && c.callee === currentUser.name);
-          if (inc && !activeCallId) { incomingCall = inc; showBanner(`مكالمة واردة من ${inc.caller}`, "مكالمة صوتية ترن الآن..."); startRingLoop(); }
-          else if (!inc && incomingCall) { incomingCall = null; hideBanner(); stopRingLoop(); }
+        if (document.getElementById("chatScreen").classList.contains("active")) {
+          renderMessages();
+          markRoomRead();
         }
-
-        if (tRes.ok) {
-          const tData = await tRes.json();
-          if (tData) {
-            tableState = tData;
-            if (tableState.status === "invited" && tableState.guest === currentUser.name) { incomingTableInvite = tableState; showBanner(`دعوة طاولة من ${tableState.host}`, "هل تريد الانضمام إلى طاولة الأسئلة؟"); startRingLoop(); }
-            else if (incomingTableInvite && tableState.status !== "invited") { incomingTableInvite = null; hideBanner(); stopRingLoop(); }
-            renderTableUI();
-          }
-        }
-      } catch (_) {}
+      } catch (_) {
+        document.getElementById("syncStatus").textContent = "محلي / بانتظار الشبكة";
+      }
     }
 
     async function sendText() {
       const inp = document.getElementById("msgInput");
       const text = inp.value.trim();
       if (!text || !currentUser) return;
-      inp.value = ""; isSending = true;
-      const msg = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), sender: currentUser.name, symbol: currentUser.symbol, time: Date.now(), text, _pending: true };
-      messages.push(msg); localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); renderMessages(true);
+      inp.value = "";
+      await pushMessage({
+        id: "m_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+        sender: currentUser.name,
+        symbol: currentUser.symbol,
+        time: Date.now(),
+        type: "text",
+        text,
+        delivered: false
+      });
+    }
+
+    async function pushMessage(msg) {
+      isSending = true;
+      const localMsg = { ...msg, _pending: true };
+      messages.push(localMsg);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+      renderMessages(true);
       try {
-        const clean = messages.map(({ _pending, ...r }) => r);
-        await fbPut(ROOM_MESSAGES_PATH, clean);
-        messages = clean; localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-      } catch (_) { showToast("تعذر حفظ الرسالة في Firebase"); } finally { isSending = false; }
+        const { _pending, ...clean } = localMsg;
+        clean.delivered = true;
+        await fbPut(`${ROOM_MESSAGES_PATH}/${clean.id}`, clean);
+        messages = messages.map(m => m.id === clean.id ? clean : m);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+        renderMessages(true);
+      } catch (_) {
+        showToast("تعذر إرسال الرسالة إلى Firebase");
+      } finally {
+        isSending = false;
+      }
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      return `${String(m).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    async function toggleVoiceRecording() {
+      if (isRecording) return finishVoiceRecording();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : (MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "");
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        audioChunks = [];
+        recStartTime = Date.now();
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          clearInterval(recTimer);
+          isRecording = false;
+          document.getElementById("recBar").classList.remove("active");
+          document.getElementById("voiceBtn").classList.remove("recording");
+          if (!audioChunks.length || audioChunks._cancelled) return;
+          const duration = Math.max(1, Math.round((Date.now() - recStartTime) / 1000));
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          const reader = new FileReader();
+          reader.onloadend = async () => {
+            if (!currentUser) return;
+            await pushMessage({
+              id: "v_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+              sender: currentUser.name,
+              symbol: currentUser.symbol,
+              time: Date.now(),
+              type: "audio",
+              audioData: reader.result,
+              duration,
+              delivered: false
+            });
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        isRecording = true;
+        document.getElementById("recBar").classList.add("active");
+        document.getElementById("voiceBtn").classList.add("recording");
+        document.getElementById("recTimerText").textContent = "جاري تسجيل الفويس... 00:00";
+        recTimer = setInterval(() => {
+          const sec = Math.floor((Date.now() - recStartTime) / 1000);
+          document.getElementById("recTimerText").textContent = `جاري تسجيل الفويس... ${formatDuration(sec)}`;
+        }, 500);
+      } catch (_) {
+        showToast("تعذر الوصول للميكروفون");
+      }
+    }
+
+    function finishVoiceRecording() {
+      if (mediaRecorder && isRecording) mediaRecorder.stop();
+    }
+
+    function cancelVoiceRecording() {
+      if (mediaRecorder && isRecording) {
+        audioChunks._cancelled = true;
+        mediaRecorder.stop();
+      }
+      clearInterval(recTimer);
+      isRecording = false;
+      document.getElementById("recBar").classList.remove("active");
+      document.getElementById("voiceBtn").classList.remove("recording");
+    }
+
+    function toggleAudioPlay(msgId, src) {
+      const btn = document.getElementById(`play_${msgId}`);
+      const seek = document.getElementById(`seek_${msgId}`);
+      const curEl = document.getElementById(`cur_${msgId}`);
+      if (!src) return;
+
+      if (activeAudioMsgId === msgId && activeAudioEl) {
+        if (!activeAudioEl.paused) {
+          activeAudioEl.pause();
+          if (btn) btn.textContent = "▶";
+          return;
+        } else {
+          activeAudioEl.play().catch(() => {});
+          if (btn) btn.textContent = "⏸";
+          return;
+        }
+      }
+
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        const prevBtn = document.getElementById(`play_${activeAudioMsgId}`);
+        if (prevBtn) prevBtn.textContent = "▶";
+      }
+
+      const audio = new Audio(src);
+      activeAudioEl = audio;
+      activeAudioMsgId = msgId;
+      if (btn) btn.textContent = "⏸";
+
+      audio.ontimeupdate = () => {
+        if (audio.duration && seek) seek.value = (audio.currentTime / audio.duration) * 100;
+        if (curEl) curEl.textContent = formatDuration(audio.currentTime);
+      };
+      audio.onended = () => {
+        if (btn) btn.textContent = "▶";
+        if (seek) seek.value = 0;
+        if (curEl) curEl.textContent = "00:00";
+        activeAudioMsgId = null;
+        activeAudioEl = null;
+      };
+      audio.play().catch(() => {
+        showToast("تعذر تشغيل الفويس");
+        if (btn) btn.textContent = "▶";
+      });
+    }
+
+    function seekAudio(msgId, val) {
+      if (activeAudioMsgId === msgId && activeAudioEl && activeAudioEl.duration) {
+        activeAudioEl.currentTime = (Number(val) / 100) * activeAudioEl.duration;
+      }
     }
 
     function openMsgMenu(msgId) {
       selectedMsgId = msgId;
       const msg = messages.find(m => m.id === msgId);
       const isMine = msg && currentUser && msg.sender === currentUser.name;
-      document.getElementById("menuEditBtn").style.display = isMine ? "block" : "none";
+      const isAudio = msg && msg.type === "audio";
+      document.getElementById("menuCopyBtn").style.display = isAudio ? "none" : "block";
+      document.getElementById("menuEditBtn").style.display = (isMine && !isAudio) ? "block" : "none";
       document.getElementById("menuDeleteBtn").style.display = isMine ? "block" : "none";
       document.getElementById("msgMenuBackdrop").classList.add("open");
     }
     function closeMsgMenu() { selectedMsgId = null; document.querySelectorAll(".msg.pressing").forEach(el => el.classList.remove("pressing")); document.getElementById("msgMenuBackdrop").classList.remove("open"); }
-    async function copySelectedMessage() { const m = messages.find(x => x.id === selectedMsgId); closeMsgMenu(); if (m) { try { await navigator.clipboard.writeText(m.text || ""); showToast("تم النسخ"); } catch (_) {} } }
+    async function copySelectedMessage() { const m = messages.find(x => x.id === selectedMsgId); closeMsgMenu(); if (m && m.text) { try { await navigator.clipboard.writeText(m.text); showToast("تم النسخ"); } catch (_) {} } }
     async function editSelectedMessage() {
-      const m = messages.find(x => x.id === selectedMsgId); closeMsgMenu(); if (!m) return;
+      const m = messages.find(x => x.id === selectedMsgId); closeMsgMenu(); if (!m || m.type === "audio") return;
       const next = prompt("تعديل الرسالة:", m.text || ""); if (next === null || !next.trim()) return;
-      m.text = next.trim(); m.edited = true; localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); renderMessages();
-      try { await fbPut(ROOM_MESSAGES_PATH, messages.map(({ _pending, ...r }) => r)); showToast("تم التعديل"); } catch (_) {}
+      m.text = next.trim(); m.edited = true;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); renderMessages();
+      try { await fbPut(`${ROOM_MESSAGES_PATH}/${m.id}`, m); showToast("تم التعديل"); } catch (_) {}
     }
     async function deleteSelectedMessage() {
       const id = selectedMsgId; closeMsgMenu();
-      messages = messages.filter(x => x.id !== id); localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); renderMessages();
-      try { await fbPut(ROOM_MESSAGES_PATH, messages.map(({ _pending, ...r }) => r)); showToast("تم الحذف"); } catch (_) {}
+      messages = messages.filter(x => x.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); renderMessages();
+      try { await fbDelete(`${ROOM_MESSAGES_PATH}/${id}`); showToast("تم الحذف"); } catch (_) {}
     }
 
     function renderMessages(forceBottom = false) {
@@ -561,96 +677,57 @@
       box.innerHTML = "";
       const myName = currentUser ? currentUser.name : "";
       const partnerReadAt = Number(readState[currentUser?.partner] || 0);
+
       messages.forEach(m => {
         const isMine = m.sender === myName;
         const div = document.createElement("div");
         div.className = "msg" + (isMine ? " mine" : "");
         const t = new Date(m.time || Date.now()).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
         const seen = isMine && partnerReadAt >= (m.time || 0);
-        const tickHtml = isMine ? `<span class="read-tick ${seen ? "seen" : ""}">${seen ? "✓✓" : "✓"}</span>` : "";
+        const delivered = isMine && (m.delivered || !m._pending);
+        const tickClass = seen ? "seen" : (delivered ? "delivered" : "");
+        const tickSymbol = seen ? "✓✓" : (delivered ? "✓✓" : "✓");
+        const tickHtml = isMine ? `<span class="read-tick ${tickClass}" title="${seen ? "مقروءة" : "تم الإرسال"}">${tickSymbol}</span>` : "";
         const editedHtml = m.edited ? `<span>معدّلة</span>` : "";
-        div.innerHTML = `<div class="msg-sender">${m.symbol || ""} ${escapeHtml(m.sender || "")}</div><div>${escapeHtml(m.text || "")}</div><div class="msg-footer">${editedHtml}<span>${t}</span>${tickHtml}</div>`;
+
+        let bodyHtml = "";
+        if (m.type === "audio" && m.audioData) {
+          const isPlayingNow = activeAudioMsgId === m.id && activeAudioEl && !activeAudioEl.paused;
+          bodyHtml = `
+            <div class="voice-player">
+              <button type="button" class="voice-play-btn" id="play_${m.id}" onclick="toggleAudioPlay('${m.id}', this.dataset.src)" data-src="${escapeHtml(m.audioData)}">${isPlayingNow ? "⏸" : "▶"}</button>
+              <div class="voice-track">
+                <input type="range" min="0" max="100" value="0" class="voice-seek" id="seek_${m.id}" oninput="seekAudio('${m.id}', this.value)" />
+                <div class="voice-meta"><span id="cur_${m.id}">00:00</span><span>${formatDuration(m.duration)}</span></div>
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHtml = `<div>${escapeHtml(m.text || "")}</div>`;
+        }
+
+        div.innerHTML = `<div class="msg-sender">${m.symbol || ""} ${escapeHtml(m.sender || "")}</div>${bodyHtml}<div class="msg-footer">${editedHtml}<span>${t}</span>${tickHtml}</div>`;
+
         let pressTimer = null;
         const startPress = () => { clearTimeout(pressTimer); div.classList.add("pressing"); pressTimer = setTimeout(() => openMsgMenu(m.id), 480); };
         const cancelPress = () => { clearTimeout(pressTimer); div.classList.remove("pressing"); };
-        div.addEventListener("pointerdown", startPress); div.addEventListener("pointerup", cancelPress);
-        div.addEventListener("pointerleave", cancelPress); div.addEventListener("pointercancel", cancelPress);
+        div.addEventListener("pointerdown", startPress);
+        div.addEventListener("pointerup", cancelPress);
+        div.addEventListener("pointerleave", cancelPress);
+        div.addEventListener("pointercancel", cancelPress);
         div.addEventListener("contextmenu", (e) => { e.preventDefault(); openMsgMenu(m.id); });
         box.appendChild(div);
       });
       if (nearBottom) requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
     }
 
-    function renderCallLog(list) {
-      const box = document.getElementById("callLogList"); if (!box) return;
-      if (!list.length) { box.innerHTML = "لا توجد مكالمات بعد."; return; }
-      box.innerHTML = list.slice(0, 8).map(c => {
-        const t = new Date(c.time).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-        const st = c.status === "ringing" ? "ترن" : (c.status === "accepted" ? "تم الرد" : (c.status === "rejected" ? "مرفوضة" : "منتهية"));
-        return `<div class="call-log-item"><span>🍓 ${escapeHtml(c.caller)} ← ${escapeHtml(c.callee)}</span><span>${st} · ${t}</span></div>`;
-      }).join("");
-    }
-    async function startVoiceCall() {
-      if (!currentUser) return; activeCallId = "call_" + Date.now();
-      document.getElementById("callModal").classList.add("active");
-      document.getElementById("callPeerName").textContent = `${currentUser.partner} ${currentUser.partnerSymbol}`;
-      document.getElementById("callStatus").textContent = "جاري الرنين..."; startRingLoop();
-      try {
-        await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}`, { id: activeCallId, caller: currentUser.name, callee: currentUser.partner, status: "ringing", time: Date.now() });
-        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-      } catch (_) { document.getElementById("callStatus").textContent = "تعذر الوصول للميكروفون أو Firebase"; }
-    }
-    async function endCall(silent = false) {
-      stopRingLoop(); if (localStream) localStream.getTracks().forEach(t => t.stop()); localStream = null;
-      if (activeCallId && !silent) { try { await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}/status`, "ended"); } catch (_) {} }
-      activeCallId = null; document.getElementById("callModal").classList.remove("active");
-    }
-
-    async function inviteToTable() {
-      if (!currentUser) return;
-      tableState = { host: currentUser.name, guest: currentUser.partner, status: "invited", category: currentCat, question: "", answers: [], time: Date.now() };
-      try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); showToast("تم إرسال دعوة الطاولة"); renderTableUI(); } catch (_) { showToast("تعذر إرسال الدعوة"); }
-    }
-    async function leaveTable() { tableState = { host: null, guest: null, status: "idle", category: currentCat, question: "", answers: [] }; try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} renderTableUI(); }
-    function renderTableUI() {
-      const both = tableState.status === "active" && tableState.host && tableState.guest;
-      document.getElementById("tableLockedNotice").style.display = both ? "none" : "flex";
-      document.getElementById("tableActiveArea").style.display = both ? "flex" : "none";
-      document.getElementById("tableStatusText").textContent = both ? `الطرفان على الطاولة (${tableState.host} ❤️ ${tableState.guest})` : (tableState.status === "invited" ? `بانتظار قبول ${tableState.guest}...` : "حالة الطاولة: غير مفعّلة");
-      if (both) {
-        if (tableState.question) document.getElementById("qText").textContent = tableState.question;
-        const ans = Array.isArray(tableState.answers) ? tableState.answers : [];
-        document.getElementById("gameAnswersList").innerHTML = ans.map(a => `<div class="answer-item"><strong>${escapeHtml(a.sender)}:</strong> ${escapeHtml(a.text)}</div>`).join("");
-      }
-    }
-    function selectCat(cat, el) { currentCat = cat; document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active")); el.classList.add("active"); }
-    async function nextQuestion() { const list = QUESTIONS[currentCat] || QUESTIONS.romantic; tableState.category = currentCat; tableState.question = list[Math.floor(Math.random() * list.length)]; tableState.answers = []; renderTableUI(); try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} }
-    async function sendGameAnswer() { const inp = document.getElementById("gameAnswerInput"); const text = inp.value.trim(); if (!text) return; inp.value = ""; if (!Array.isArray(tableState.answers)) tableState.answers = []; tableState.answers.push({ sender: currentUser ? currentUser.name : "سيداحمد", text, time: Date.now() }); renderTableUI(); try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} }
-
-    function showBanner(title, sub) { document.getElementById("bannerTitle").textContent = title; document.getElementById("bannerSub").textContent = sub; document.getElementById("incomingBanner").classList.add("active"); }
-    function hideBanner() { document.getElementById("incomingBanner").classList.remove("active"); }
-    async function handleBannerAccept() {
-      stopRingLoop(); hideBanner();
-      if (incomingCall) { activeCallId = incomingCall.id; incomingCall = null; document.getElementById("callModal").classList.add("active"); document.getElementById("callStatus").textContent = "متصل الآن (صوت فقط)"; try { await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}/status`, "accepted"); } catch (_) {} try { localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false }); } catch (_) {} }
-      else if (incomingTableInvite) { incomingTableInvite = null; tableState.status = "active"; goScreen("gameScreen"); renderTableUI(); try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} }
-    }
-    async function handleBannerReject() {
-      stopRingLoop(); hideBanner();
-      if (incomingCall) { const id = incomingCall.id; incomingCall = null; try { await fbPut(`${ROOM_CALLS_PATH}/${id}/status`, "rejected"); } catch (_) {} }
-      else if (incomingTableInvite) { incomingTableInvite = null; tableState.status = "rejected"; renderTableUI(); try { await fbPut(ROOM_GAME_TABLE_PATH, tableState); } catch (_) {} }
-    }
-
-    function toggleMute() { isMuted = !isMuted; if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = !isMuted); document.getElementById("btnMic").classList.toggle("active", isMuted); }
-    function toggleSpeaker() { isSpeakerOn = !isSpeakerOn; document.getElementById("btnSpeaker").classList.toggle("active", isSpeakerOn); }
-
     function goScreen(id) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
-      const showNav = ["homeScreen", "chatScreen", "gameScreen", "settingsScreen"].includes(id);
+      const showNav = ["homeScreen", "chatScreen", "settingsScreen"].includes(id);
       document.getElementById("bottomNav").classList.toggle("active", showNav);
       document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.target === id));
       if (id === "chatScreen") { renderMessages(true); markRoomRead(); }
-      if (id === "gameScreen") renderTableUI();
     }
 
     document.getElementById("loginForm").addEventListener("submit", (e) => {
@@ -665,15 +742,23 @@
       document.getElementById("coupleSymbols").textContent = `${currentUser.symbol} ❤️ ${currentUser.partnerSymbol}`;
       document.getElementById("partnerAvatar").textContent = currentUser.partnerSymbol;
       document.getElementById("partnerName").textContent = `${currentUser.partner} ${currentUser.partnerSymbol}`;
+      loadSavedWallpaper();
       clearInterval(pollTimer);
       pollTimer = setInterval(syncAll, 2000);
       syncAll();
-      goScreen(currentUser.isHuda ? "welcomeScreen" : "homeScreen");
+      goScreen(currentUser.isHuda ? "welcomeScreen" : "chatScreen");
     });
 
-    function logout() { currentUser = null; stopRingLoop(); clearInterval(pollTimer); goScreen("loginScreen"); }
-    function setTheme(theme) { document.body.setAttribute("data-theme", theme); }
+    function logout() {
+      currentUser = null;
+      if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; activeAudioMsgId = null; }
+      clearInterval(pollTimer);
+      goScreen("loginScreen");
+    }
+    function setTheme(theme) { document.body.setAttribute("data-theme", theme); showToast("تم تغيير المظهر"); }
     function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+
+    loadSavedWallpaper();
   </script>
 </body>
 </html>
