@@ -63,6 +63,8 @@
       color: var(--ink);
       min-height: 100dvh;
       overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     .photo-bg {
@@ -98,9 +100,46 @@
       flex: 1;
       flex-direction: column;
       min-height: 100dvh;
-      padding-bottom: 78px;
+      padding-bottom: 84px;
     }
     .screen.active { display: flex; }
+
+    /* Unified Strawberry Button (🍓 only + bold label underneath) */
+    .strawberry-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: var(--pink-soft);
+      border: 1.5px solid var(--pink);
+      border-radius: 14px;
+      padding: 6px 10px;
+      min-width: 58px;
+      color: var(--pink-dark);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .strawberry-btn:active { transform: scale(0.95); }
+    .strawberry-btn .icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .strawberry-btn .label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .strawberry-btn.active {
+      background: var(--pink);
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.28);
+    }
+    .strawberry-btn.active .label {
+      color: #fff;
+    }
 
     /* 1. Login Screen */
     .login-wrap {
@@ -139,7 +178,7 @@
       color: var(--ink);
       font-size: 14px;
       line-height: 1.9;
-      font-weight: 600;
+      font-weight: 700;
     }
     .input {
       width: 100%;
@@ -150,6 +189,7 @@
       color: var(--ink);
       font-family: inherit;
       font-size: 15px;
+      font-weight: 700;
       outline: none;
     }
     .btn {
@@ -161,7 +201,7 @@
       color: #fff;
       font-family: inherit;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(225, 29, 72, 0.25);
     }
@@ -170,11 +210,6 @@
       background: var(--pink-soft);
       color: var(--pink-dark);
       box-shadow: none;
-    }
-    .btn-gift-active {
-      background: #be123c !important;
-      color: #fff !important;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
     }
     .error-msg {
       min-height: 20px;
@@ -202,34 +237,29 @@
       gap: 18px;
       background: linear-gradient(180deg, #ffe3ec 0%, var(--bg) 70%);
     }
-    .welcome-title { font-size: 30px; font-weight: 800; color: var(--pink-dark); margin: 0; }
-    .welcome-sub { font-size: 16px; color: var(--muted); margin: 0; line-height: 1.7; }
+    .welcome-title { font-size: 28px; font-weight: 800; color: var(--pink-dark); margin: 0; }
+    .welcome-sub { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0; line-height: 1.7; }
 
     /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
+      padding: 10px 12px;
       background: var(--card);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 20;
+      gap: 8px;
     }
-    .user-meta { display: flex; align-items: center; gap: 10px; }
+    .user-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .mini-avatar {
-      width: 42px; height: 42px; border-radius: 50%;
+      width: 40px; height: 40px; border-radius: 50%;
       background: var(--pink-soft); border: 2px solid var(--pink);
-      display: grid; place-items: center; font-size: 22px;
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
     }
-    .topbar-actions { display: flex; gap: 6px; }
-    .icon-btn {
-      width: 38px; height: 38px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--pink-soft);
-      color: var(--pink-dark); font-size: 17px; cursor: pointer;
-      display: grid; place-items: center;
-    }
+    .topbar-actions { display: flex; gap: 6px; align-items: center; }
 
     /* Home Menu */
     .home-grid { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
@@ -239,15 +269,27 @@
     }
     .menu-btn {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 18px; border-radius: 20px; background: var(--card);
-      border: 1.5px solid var(--border); font-size: 16px; font-weight: 700;
+      padding: 14px 16px; border-radius: 20px; background: var(--card);
+      border: 1.5px solid var(--border); font-size: 15px; font-weight: 800;
       color: var(--ink); cursor: pointer;
     }
+
+    /* Call Log */
+    .call-log-card {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 12px 14px;
+    }
+    .call-log-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+      font-size: 13px; font-weight: 700;
+    }
+    .call-log-item:last-child { border-bottom: none; }
 
     /* Chat Screen */
     .chat-messages {
       flex: 1;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -255,16 +297,20 @@
       background-color: var(--chat-bg);
       background-size: cover;
       background-position: center;
+      max-height: calc(100dvh - 210px);
     }
     .msg {
       max-width: 82%;
-      padding: 10px 13px;
+      padding: 9px 12px;
       border-radius: 18px;
       background: var(--other);
       border: 1px solid var(--border);
       align-self: flex-start;
       box-shadow: 0 3px 10px rgba(0,0,0,0.04);
       user-select: none;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
     }
     .msg.mine {
       background: var(--mine);
@@ -281,15 +327,16 @@
       padding: 5px 8px;
       margin-bottom: 6px;
       font-size: 12px;
+      font-weight: 700;
       color: var(--muted);
     }
     .reply-quote strong { display: block; color: var(--pink-dark); font-size: 11px; }
-    .msg-sender { font-size: 11px; font-weight: 700; color: var(--pink-dark); margin-bottom: 3px; }
+    .msg-sender { font-size: 11px; font-weight: 800; color: var(--pink-dark); margin-bottom: 3px; }
     .msg-footer {
       display: flex; align-items: center; justify-content: flex-end; gap: 5px;
-      font-size: 10px; color: var(--muted); margin-top: 4px;
+      font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 4px;
     }
-    .ticks.read { color: #0ea5e9; font-weight: 700; }
+    .ticks.read { color: #0ea5e9; font-weight: 800; }
     .msg img, .msg video {
       max-width: 100%;
       border-radius: 14px;
@@ -298,43 +345,39 @@
       cursor: pointer;
     }
 
-    .voice-player { display: flex; align-items: center; gap: 8px; min-width: 180px; }
-    .voice-play-btn {
-      width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: var(--pink); color: #fff; cursor: pointer; font-size: 14px;
-    }
-    .voice-bars { display: flex; align-items: center; gap: 2px; height: 24px; flex: 1; }
+    .voice-player { display: flex; align-items: center; gap: 8px; min-width: 170px; margin-top: 4px; }
+    .voice-bars { display: flex; align-items: center; gap: 2px; height: 22px; flex: 1; }
     .voice-bars span {
       width: 3px; border-radius: 4px; background: var(--pink);
       display: inline-block; height: 40%;
     }
 
     .composer {
-      padding: 10px;
+      padding: 8px 10px;
       background: var(--card);
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .reply-preview {
       display: none; align-items: center; justify-content: space-between; gap: 8px;
       background: var(--pink-soft); border-right: 4px solid var(--pink);
-      border-radius: 12px; padding: 6px 10px; font-size: 12px;
+      border-radius: 12px; padding: 6px 10px; font-size: 12px; font-weight: 700;
     }
     .reply-preview.active { display: flex; }
-    .composer-row { display: flex; align-items: center; gap: 6px; }
+    .composer-row { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
     .composer input[type="text"] {
-      flex: 1; padding: 11px 14px; border-radius: 20px;
+      flex: 1; min-width: 0; padding: 11px 13px; border-radius: 18px;
       border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
-      font-family: inherit; font-size: 14px; outline: none;
+      font-family: inherit; font-size: 14px; font-weight: 700; outline: none;
     }
     .wave-recorder {
       display: none; align-items: center; gap: 8px;
-      background: var(--pink-soft); padding: 8px 12px; border-radius: 16px;
+      background: var(--pink-soft); padding: 8px 10px; border-radius: 16px;
     }
     .wave-recorder.active { display: flex; }
-    #waveCanvas { flex: 1; height: 36px; border-radius: 10px; }
+    #waveCanvas { flex: 1; height: 34px; border-radius: 10px; }
 
     /* Context Menu & Modals */
     .context-menu {
@@ -345,10 +388,10 @@
     .context-menu.open { display: flex; }
     .context-menu button {
       border: none; background: var(--card); color: var(--ink);
-      padding: 11px 14px; text-align: right; font-family: inherit; font-size: 14px; cursor: pointer;
+      padding: 11px 14px; text-align: right; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .context-menu button:hover { background: var(--pink-soft); }
-    .context-menu button.danger { color: #be123c; font-weight: 700; }
+    .context-menu button.danger { color: #be123c; font-weight: 800; }
 
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 75; display: none;
@@ -362,42 +405,59 @@
     }
 
     /* Game Screen */
-    .game-wrap { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .game-wrap { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .cat-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .cat-pill {
       padding: 10px; border-radius: 14px; border: 1.5px solid var(--border);
-      background: var(--card); color: var(--ink); font-family: inherit; font-weight: 700; cursor: pointer;
+      background: var(--card); color: var(--ink); font-family: inherit; font-weight: 800; cursor: pointer;
     }
     .cat-pill.active { background: var(--pink); color: #fff; border-color: var(--pink); }
     .question-card {
-      background: var(--card); border: 2px solid var(--border); border-radius: 26px;
-      padding: 26px 20px; min-height: 220px; display: flex; flex-direction: column;
+      background: var(--card); border: 2px solid var(--border); border-radius: 24px;
+      padding: 20px 16px; min-height: 170px; display: flex; flex-direction: column;
       justify-content: center; align-items: center; text-align: center; box-shadow: var(--shadow);
     }
+    .answers-list {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto;
+    }
+    .answer-item {
+      background: var(--pink-soft); border-radius: 12px; padding: 8px 12px;
+      font-size: 13px; font-weight: 700;
+    }
 
-    /* Call Modal */
+    /* Incoming Call Banner (Telegram-style in-app alert) */
+    .incoming-banner {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 456px;
+      background: #2b1920; color: #fff; border: 2px solid var(--pink);
+      border-radius: 22px; padding: 14px 16px; z-index: 95;
+      display: none; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.35);
+    }
+    .incoming-banner.active { display: flex; }
+
+    /* Call Modal (Voice only - NO camera) */
     .call-modal {
       position: fixed; inset: 0; background: #160a10; color: #fff;
       display: none; flex-direction: column; justify-content: space-between;
-      padding: 24px; z-index: 65;
+      padding: 28px 20px; z-index: 80; text-align: center;
     }
     .call-modal.active { display: flex; }
-    .video-stage {
-      flex: 1; position: relative; border-radius: 24px; overflow: hidden;
-      background: #241019; display: grid; place-items: center; margin: 14px 0;
+    .call-avatar-big {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: #3d1e2b; border: 3px solid var(--pink);
+      display: grid; place-items: center; font-size: 58px; margin: 0 auto 14px;
     }
-    video.remote-video { width: 100%; height: 100%; object-fit: contain; background: #12070c; }
-    video.local-video {
-      position: absolute; bottom: 14px; left: 14px; width: 112px;
-      aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px;
-      border: 2px solid var(--pink); transform: scaleX(-1);
+    .call-controls-row {
+      display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
     }
 
     /* Settings & Lightbox */
     .settings-list { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .setting-box {
       background: var(--card); border: 1.5px solid var(--border);
-      border-radius: 20px; padding: 14px;
+      border-radius: 20px; padding: 14px; font-weight: 700;
     }
     .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
     .lightbox {
@@ -408,14 +468,14 @@
     .lightbox img, .lightbox video { max-width: 100%; max-height: 85dvh; border-radius: 16px; }
 
     .toast {
-      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%) translateY(20px);
+      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
       opacity: 0; pointer-events: none; background: #2b1920; color: #fff;
-      padding: 8px 16px; border-radius: 999px; font-size: 13px; transition: 0.2s ease; z-index: 90;
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: 0.2s ease; z-index: 98;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .burst {
-      position: fixed; pointer-events: none; font-size: 24px; z-index: 95;
+      position: fixed; pointer-events: none; font-size: 24px; z-index: 96;
       animation: floatUp 1.1s ease-out forwards;
     }
     @keyframes floatUp {
@@ -428,19 +488,39 @@
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       width: 100%; max-width: 480px; background: var(--card);
       border-top: 1px solid var(--border); display: none;
-      grid-template-columns: repeat(4, 1fr); padding: 8px 6px; z-index: 30;
+      grid-template-columns: repeat(4, 1fr); padding: 6px 6px; gap: 6px; z-index: 30;
     }
     .bottom-nav.active { display: grid; }
     .nav-item {
-      border: none; background: transparent; color: var(--muted);
-      font-family: inherit; font-size: 11px; font-weight: 700;
+      border: 1.5px solid var(--border); background: var(--pink-soft); color: var(--pink-dark);
+      border-radius: 14px; padding: 6px 4px;
+      font-family: inherit; font-size: 11px; font-weight: 800;
       display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
     }
-    .nav-item.active { color: var(--pink); }
+    .nav-item .icon { font-size: 18px; line-height: 1; }
+    .nav-item.active { background: var(--pink); color: #fff; border-color: var(--pink); }
   </style>
 </head>
 <body data-theme="pink">
   <div class="photo-bg" id="photoBg" aria-hidden="true"></div>
+
+  <!-- Telegram-style Incoming Call Banner -->
+  <div id="incomingBanner" class="incoming-banner">
+    <div>
+      <div style="font-size:15px;font-weight:800" id="incomingCallerName">مكالمة واردة 🍓</div>
+      <div style="font-size:12px;opacity:0.85">مكالمة صوتية...</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="strawberry-btn" onclick="acceptIncomingCall()">
+        <span class="icon">🍓</span>
+        <span class="label">قبول</span>
+      </button>
+      <button type="button" class="strawberry-btn" onclick="rejectIncomingCall()">
+        <span class="icon">🍓</span>
+        <span class="label">رفض</span>
+      </button>
+    </div>
+  </div>
 
   <div class="app-shell">
 
@@ -450,7 +530,7 @@
         <div class="hero-card">
           <div class="avatar-badge" id="loginBadge">🍓</div>
           <h1 style="margin:0;color:var(--pink-dark)">فراولة</h1>
-          <p style="margin:4px 0 0;color:var(--muted);font-size:13px">تسجيل الدخول الخاص</p>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:13px;font-weight:700">تسجيل الدخول الخاص</p>
 
           <div class="poem-box">
             يا عطر عمري ويا أحلى فراولتي<br>
@@ -461,7 +541,7 @@
 
           <form id="loginForm" style="display:flex;flex-direction:column;gap:10px">
             <input id="codeInput" class="input" type="text" placeholder="أدخل الرمز (مثال: هدى أو سيداحمد)" autocomplete="off" required />
-            <div style="font-size:13px;color:var(--muted)">سيداحمد يبغي فراولة 🙈🍓❤️</div>
+            <div style="font-size:13px;color:var(--muted);font-weight:700">سيداحمد يبغي فراولة 🙈🍓❤️</div>
             <button class="btn" type="submit">دخول</button>
           </form>
           <div class="error-msg" id="loginError"></div>
@@ -486,22 +566,29 @@
           <div class="mini-avatar" id="homeAvatar">🍓</div>
           <div>
             <div style="font-weight:800;font-size:15px" id="homeTitle">سيداحمد ❤️ فراولة</div>
-            <div style="font-size:11px;color:var(--muted)" id="homeRole">متصل الآن</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:700" id="homeRole">متصل الآن</div>
           </div>
         </div>
-        <button class="icon-btn" onclick="logout()" title="خروج">↪</button>
+        <button type="button" class="strawberry-btn" onclick="logout()">
+          <span class="icon">🍓</span>
+          <span class="label">خروج</span>
+        </button>
       </div>
       <div class="home-grid">
         <div class="couple-banner">
           <div style="font-size:36px" id="coupleSymbols">🍓 ❤️ 🛡️</div>
           <div style="font-weight:800;font-size:18px;margin-top:6px">سيداحمد ❤️ هدى</div>
-          <div style="font-size:12px;color:var(--muted)">لكل طرف رمزه الخاص المرتبط باسمه</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:700">لكل طرف رمزه الخاص المرتبط باسمه</div>
         </div>
-        <button class="menu-btn" onclick="goScreen('chatScreen')"><span>💬 الدردشة</span><span>←</span></button>
-        <button class="menu-btn" onclick="startCall('audio')"><span>📞 مكالمة صوتية</span><span>←</span></button>
-        <button class="menu-btn" onclick="startCall('video')"><span>📹 مكالمة فيديو</span><span>←</span></button>
-        <button class="menu-btn" onclick="goScreen('gameScreen')"><span>🃏 اللعبة (أسئلة وتحديات)</span><span>←</span></button>
-        <button class="menu-btn" onclick="goScreen('settingsScreen')"><span>⚙️ الإعدادات والمظهر</span><span>←</span></button>
+        <button class="menu-btn" onclick="goScreen('chatScreen')"><span>🍓 الدردشة</span><span>←</span></button>
+        <button class="menu-btn" onclick="startVoiceCall()"><span>🍓 مكالمة صوتية</span><span>←</span></button>
+        <button class="menu-btn" onclick="goScreen('gameScreen')"><span>🍓 لعبة الأسئلة</span><span>←</span></button>
+        <button class="menu-btn" onclick="goScreen('settingsScreen')"><span>🍓 الإعدادات</span><span>←</span></button>
+
+        <div class="call-log-card">
+          <div style="font-weight:800;font-size:14px;color:var(--pink-dark);margin-bottom:6px">سجل المكالمات الصوتية</div>
+          <div id="callLogList" style="font-size:13px;color:var(--muted);font-weight:700">لا توجد مكالمات بعد.</div>
+        </div>
       </div>
     </section>
 
@@ -509,16 +596,21 @@
     <section id="chatScreen" class="screen">
       <div class="topbar">
         <div class="user-meta">
-          <button class="icon-btn" onclick="goScreen('homeScreen')">→</button>
+          <button type="button" class="strawberry-btn" onclick="goScreen('homeScreen')">
+            <span class="icon">🍓</span>
+            <span class="label">رجوع</span>
+          </button>
           <div class="mini-avatar" id="partnerAvatar">🍓</div>
           <div>
             <div style="font-weight:800;font-size:14px" id="partnerName">فراولة</div>
-            <div style="font-size:11px;color:var(--muted)" id="syncStatus">متصل بـ Firebase</div>
+            <div style="font-size:11px;color:var(--muted);font-weight:700" id="syncStatus">متصل بـ Firebase</div>
           </div>
         </div>
         <div class="topbar-actions">
-          <button class="icon-btn" onclick="startCall('video')">📹</button>
-          <button class="icon-btn" onclick="startCall('audio')">📞</button>
+          <button type="button" class="strawberry-btn" onclick="startVoiceCall()">
+            <span class="icon">🍓</span>
+            <span class="label">اتصال</span>
+          </button>
         </div>
       </div>
 
@@ -530,23 +622,44 @@
             <strong id="replyPreviewSender" style="display:block;color:var(--pink-dark)"></strong>
             <span id="replyPreviewText" style="color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></span>
           </div>
-          <button type="button" class="icon-btn" style="width:28px;height:28px" onclick="clearReply()">✕</button>
+          <button type="button" class="strawberry-btn" style="padding:4px 8px;min-width:44px" onclick="clearReply()">
+            <span class="icon" style="font-size:16px">🍓</span>
+            <span class="label">إلغاء</span>
+          </button>
         </div>
 
         <div id="waveRecorder" class="wave-recorder">
-          <span style="color:var(--pink-dark);font-weight:700;font-size:12px" id="recTimer">0:00</span>
+          <span style="color:var(--pink-dark);font-weight:800;font-size:12px" id="recTimer">0:00</span>
           <canvas id="waveCanvas"></canvas>
-          <button class="icon-btn" onclick="cancelVoice()">✕</button>
-          <button class="icon-btn" style="background:var(--pink);color:#fff" onclick="finishVoice()">➤</button>
+          <button type="button" class="strawberry-btn" onclick="cancelVoice()">
+            <span class="icon">🍓</span>
+            <span class="label">إلغاء</span>
+          </button>
+          <button type="button" class="strawberry-btn active" onclick="finishVoice()">
+            <span class="icon">🍓</span>
+            <span class="label">إرسال</span>
+          </button>
         </div>
 
         <div class="composer-row">
-          <button class="icon-btn" onclick="document.getElementById('mediaInput').click()">+</button>
+          <button type="button" class="strawberry-btn" onclick="document.getElementById('mediaInput').click()">
+            <span class="icon">🍓</span>
+            <span class="label">ملف</span>
+          </button>
           <input id="mediaInput" type="file" accept="image/*,video/*" hidden onchange="handleMediaUpload(event)" />
-          <button class="icon-btn" id="giftToggleBtn" type="button" title="هدية" onclick="toggleGiftMode()">🎁</button>
+          <button type="button" class="strawberry-btn" id="giftToggleBtn" onclick="toggleGiftMode()">
+            <span class="icon">🍓</span>
+            <span class="label">هدية</span>
+          </button>
           <input id="msgInput" type="text" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendText();}" />
-          <button class="icon-btn" id="micBtn" onclick="toggleVoiceRecord()">🎤</button>
-          <button class="icon-btn" style="background:var(--pink);color:#fff" onclick="sendText()">➤</button>
+          <button type="button" class="strawberry-btn" id="micBtn" onclick="toggleVoiceRecord()">
+            <span class="icon">🍓</span>
+            <span class="label">صوت</span>
+          </button>
+          <button type="button" class="strawberry-btn active" onclick="sendText()">
+            <span class="icon">🍓</span>
+            <span class="label">إرسال</span>
+          </button>
         </div>
       </div>
     </section>
@@ -555,28 +668,44 @@
     <section id="gameScreen" class="screen">
       <div class="topbar">
         <div class="user-meta">
-          <button class="icon-btn" onclick="goScreen('homeScreen')">→</button>
-          <div style="font-weight:800">لعبة المليون سؤال 🃏</div>
+          <button type="button" class="strawberry-btn" onclick="goScreen('homeScreen')">
+            <span class="icon">🍓</span>
+            <span class="label">رجوع</span>
+          </button>
+          <div style="font-weight:800">لعبة الأسئلة 🍓</div>
         </div>
-        <div style="font-size:12px;font-weight:700;color:var(--pink-dark)" id="scoreBadge">النقاط: 0</div>
+        <div style="font-size:12px;font-weight:800;color:var(--pink-dark)" id="scoreBadge">النقاط: 0</div>
       </div>
 
       <div class="game-wrap">
         <div class="cat-pills">
-          <button class="cat-pill active" data-cat="romantic" onclick="selectCat('romantic', this)">❤️ رومانسي</button>
-          <button class="cat-pill" data-cat="bold" onclick="selectCat('bold', this)">🔥 جريء</button>
-          <button class="cat-pill" data-cat="funny" onclick="selectCat('funny', this)">😂 مضحك</button>
-          <button class="cat-pill" data-cat="challenge" onclick="selectCat('challenge', this)">⚡ تحدي</button>
+          <button class="cat-pill active" data-cat="romantic" onclick="selectCat('romantic', this)">رومانسي</button>
+          <button class="cat-pill" data-cat="bold" onclick="selectCat('bold', this)">جريء</button>
+          <button class="cat-pill" data-cat="funny" onclick="selectCat('funny', this)">مضحك</button>
+          <button class="cat-pill" data-cat="challenge" onclick="selectCat('challenge', this)">تحدي</button>
         </div>
 
         <div class="question-card">
-          <div id="qCategory" style="font-size:12px;font-weight:800;color:var(--pink);margin-bottom:10px">سؤال رومانسي</div>
-          <div id="qText" style="font-size:19px;font-weight:700;line-height:1.7">اضغط «سحب سؤال» لبدء الجولة بينك وبين هدى</div>
+          <div id="qCategory" style="font-size:12px;font-weight:800;color:var(--pink);margin-bottom:8px">سؤال رومانسي</div>
+          <div id="qText" style="font-size:18px;font-weight:800;line-height:1.6">اضغط «سحب سؤال» لبدء الجولة بينك وبين هدى</div>
         </div>
 
         <div class="composer-row">
           <button class="btn secondary" onclick="nextQuestion(false)">تخطي</button>
-          <button class="btn" onclick="nextQuestion(true)">✓ تم (سحب سؤال)</button>
+          <button class="btn" onclick="nextQuestion(true)">سحب سؤال</button>
+        </div>
+
+        <!-- خانة إرسال الجواب على السؤال (متزامنة مع Firebase) -->
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="gameAnswerInput" class="input" type="text" placeholder="اكتب جوابك على السؤال..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendGameAnswer();}" />
+          <button type="button" class="strawberry-btn active" onclick="sendGameAnswer()">
+            <span class="icon">🍓</span>
+            <span class="label">إرسال الجواب</span>
+          </button>
+        </div>
+
+        <div class="answers-list" id="gameAnswersList">
+          <div style="font-size:12px;color:var(--muted);font-weight:700">لا توجد أجوبة بعد، اكتب جوابك ليصل للطرف الآخر.</div>
         </div>
       </div>
     </section>
@@ -585,13 +714,16 @@
     <section id="settingsScreen" class="screen">
       <div class="topbar">
         <div class="user-meta">
-          <button class="icon-btn" onclick="goScreen('homeScreen')">→</button>
+          <button type="button" class="strawberry-btn" onclick="goScreen('homeScreen')">
+            <span class="icon">🍓</span>
+            <span class="label">رجوع</span>
+          </button>
           <div style="font-weight:800">الإعدادات والمظهر</div>
         </div>
       </div>
       <div class="settings-list">
         <div class="setting-box">
-          <div style="font-weight:700">المظهر</div>
+          <div style="font-weight:800">المظهر</div>
           <div class="theme-row">
             <button class="btn secondary" onclick="setTheme('light')">فاتح</button>
             <button class="btn secondary" onclick="setTheme('pink')">وردي</button>
@@ -599,7 +731,7 @@
           </div>
         </div>
         <div class="setting-box">
-          <div style="font-weight:700;margin-bottom:8px">خلفية الدردشة من الاستوديو</div>
+          <div style="font-weight:800;margin-bottom:8px">خلفية الدردشة من الاستوديو</div>
           <input type="file" accept="image/*" onchange="setChatBg(event)" />
           <button class="btn secondary" style="margin-top:8px" onclick="clearChatBg()">إزالة صورة الخلفية</button>
         </div>
@@ -609,12 +741,12 @@
       </div>
     </section>
 
-    <!-- BOTTOM NAV -->
+    <!-- BOTTOM NAV (All unified strawberry icon + bold name) -->
     <nav id="bottomNav" class="bottom-nav">
-      <button class="nav-item" data-target="chatScreen" onclick="goScreen('chatScreen')">💬<span>الدردشة</span></button>
-      <button class="nav-item" data-target="gameScreen" onclick="goScreen('gameScreen')">🃏<span>اللعب</span></button>
-      <button class="nav-item" data-target="homeScreen" onclick="goScreen('homeScreen')">🏠<span>الرئيسية</span></button>
-      <button class="nav-item" data-target="settingsScreen" onclick="goScreen('settingsScreen')">⚙️<span>الإعدادات</span></button>
+      <button class="nav-item" data-target="chatScreen" onclick="goScreen('chatScreen')"><span class="icon">🍓</span><span>الدردشة</span></button>
+      <button class="nav-item" data-target="gameScreen" onclick="goScreen('gameScreen')"><span class="icon">🍓</span><span>اللعب</span></button>
+      <button class="nav-item" data-target="homeScreen" onclick="goScreen('homeScreen')"><span class="icon">🍓</span><span>الرئيسية</span></button>
+      <button class="nav-item" data-target="settingsScreen" onclick="goScreen('settingsScreen')"><span class="icon">🍓</span><span>الإعدادات</span></button>
     </nav>
   </div>
 
@@ -638,25 +770,27 @@
     </div>
   </div>
 
-  <!-- CALL MODAL -->
+  <!-- VOICE-ONLY CALL MODAL (Separate unified strawberry buttons, NO camera) -->
   <div id="callModal" class="call-modal">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <div>
-        <div id="callPeerName" style="font-size:20px;font-weight:800">فراولة ❤️</div>
-        <div id="callStatus" style="font-size:13px;opacity:0.8">جاري الاتصال...</div>
-      </div>
-      <button class="icon-btn" onclick="switchCamera()">🔄</button>
+    <div>
+      <div class="call-avatar-big">🍓</div>
+      <div id="callPeerName" style="font-size:22px;font-weight:800">فراولة</div>
+      <div id="callStatus" style="font-size:14px;font-weight:700;opacity:0.85;margin-top:6px">جاري الاتصال...</div>
     </div>
 
-    <div class="video-stage">
-      <video id="remoteVideo" class="remote-video" autoplay playsinline></video>
-      <video id="localVideo" class="local-video" autoplay playsinline muted></video>
-      <div id="audioCallBadge" style="font-size:74px">🍓</div>
-    </div>
-
-    <div style="display:flex;justify-content:center;gap:16px">
-      <button class="icon-btn" onclick="toggleMute()" id="muteBtn">🎤</button>
-      <button class="btn" style="max-width:140px;background:#ef4444" onclick="endCall()">إنهاء</button>
+    <div class="call-controls-row">
+      <button type="button" class="strawberry-btn" id="btnMic" onclick="toggleMute()">
+        <span class="icon">🍓</span>
+        <span class="label">المايك</span>
+      </button>
+      <button type="button" class="strawberry-btn" id="btnSpeaker" onclick="toggleSpeaker()">
+        <span class="icon">🍓</span>
+        <span class="label">مكبر الصوت</span>
+      </button>
+      <button type="button" class="strawberry-btn active" id="btnHangup" onclick="endCall()">
+        <span class="icon">🍓</span>
+        <span class="label">إغلاق</span>
+      </button>
     </div>
   </div>
 
@@ -668,7 +802,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // الحفاظ الكامل على مسارات وإعدادات Firebase الحالية حتى لا يضيع أي سجل قديم
+    // الحفاظ الكامل على إعدادات ومسارات Firebase الأصلية
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDq2F3t91_oYyIIBgbgzDHhdkvmYxbj8R4",
       authDomain: "farawle-5106d.firebaseapp.com",
@@ -681,6 +815,8 @@
     };
     const ROOM_MESSAGES_PATH = "rooms/farawla/messages";
     const ROOM_BG_PATH = "rooms/farawla/bg";
+    const ROOM_CALLS_PATH = "rooms/farawla/calls";
+    const ROOM_GAME_PATH = "rooms/farawla/game";
     const STORAGE_KEY = "strawberry_chat_messages_v1";
     const BG_KEY = "strawberry_chat_bg_v3";
 
@@ -742,11 +878,20 @@
     let messages = loadLocalMessages();
     let fbPollTimer = null;
     let lastFbSignature = "";
+    let lastCallsSignature = "";
+    let lastGameSignature = "";
+
+    // Unified Audio Player (prevents echo/stacking)
+    let currentAudio = null;
+    let currentVoiceBtn = null;
 
     // Voice recorder state
     let mediaRecorder = null, recChunks = [], audioCtx = null, analyser = null, animId = null, recStart = 0, recTimerInt = null;
-    // Call state
-    let localStream = null, facingMode = "user", isMuted = false;
+
+    // Voice-only Call state
+    let localStream = null, isMuted = false, isSpeakerOn = false;
+    let activeCallId = null;
+    let incomingCallData = null;
 
     function normalizeAr(str) {
       return (str || "").trim().replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, "");
@@ -768,25 +913,20 @@
       return `${FIREBASE_CONFIG.databaseURL.replace(/\/+$/, "")}/${path}.json`;
     }
 
-    async function fbPushMessages(list) {
+    async function fbPut(path, data) {
       try {
-        await fetch(fbUrl(ROOM_MESSAGES_PATH), {
+        await fetch(fbUrl(path), {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(list)
+          body: JSON.stringify(data)
         });
       } catch (_) {}
     }
 
+    async function fbPushMessages(list) { await fbPut(ROOM_MESSAGES_PATH, list); }
     async function fbPushBg(cfg) {
       const { photoData, ...shareable } = cfg || {};
-      try {
-        await fetch(fbUrl(ROOM_BG_PATH), {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(shareable)
-        });
-      } catch (_) {}
+      await fbPut(ROOM_BG_PATH, shareable);
     }
 
     async function fbPullOnce() {
@@ -799,14 +939,21 @@
         const arr = Array.isArray(remote) ? remote.filter(Boolean) : (remote && typeof remote === "object" ? Object.values(remote).filter(Boolean) : []);
         const sig = JSON.stringify(arr);
         if (sig !== lastFbSignature) {
+          const box = document.getElementById("messagesList");
+          const wasNearBottom = !box || (box.scrollHeight - box.scrollTop - box.clientHeight < 120);
           lastFbSignature = sig;
           messages = arr;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
-          if (document.getElementById("chatScreen").classList.contains("active")) renderMessages();
+          if (document.getElementById("chatScreen").classList.contains("active")) {
+            renderMessages(wasNearBottom);
+          }
         }
       } catch (_) {
         if (statusEl) statusEl.textContent = "وضع محلي (تحقق من Rules)";
       }
+      // Poll Calls & Game
+      pollCalls();
+      pollGame();
     }
 
     function startFirebaseSync() {
@@ -821,7 +968,10 @@
       const showNav = ["homeScreen", "chatScreen", "gameScreen", "settingsScreen"].includes(id);
       document.getElementById("bottomNav").classList.toggle("active", showNav);
       document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.target === id));
-      if (id === "chatScreen") { renderMessages(); fbPullOnce(); }
+      if (id === "chatScreen") {
+        renderMessages(true);
+        fbPullOnce();
+      }
     }
 
     document.getElementById("loginForm").addEventListener("submit", (e) => {
@@ -855,6 +1005,7 @@
 
     function logout() {
       currentUser = null;
+      stopCurrentVoice();
       clearReply();
       clearInterval(fbPollTimer);
       goScreen("loginScreen");
@@ -908,8 +1059,8 @@
 
     function toggleGiftMode() {
       giftMode = !giftMode;
-      document.getElementById("giftToggleBtn").classList.toggle("btn-gift-active", giftMode);
-      showToast(giftMode ? "وضع الهدية مفعّل 🎁" : "تم إلغاء وضع الهدية");
+      document.getElementById("giftToggleBtn").classList.toggle("active", giftMode);
+      showToast(giftMode ? "وضع الهدية مفعّل" : "تم إلغاء وضع الهدية");
     }
 
     function clearReply() {
@@ -948,17 +1099,17 @@
         msg.replyTo = {
           id: replyToMsg.id,
           sender: replyToMsg.sender,
-          text: replyToMsg.isGift && !replyToMsg.opened ? "🎁 هدية خاصة" : (replyToMsg.text || "وسائط")
+          text: replyToMsg.isGift && !replyToMsg.opened ? "هدية خاصة" : (replyToMsg.text || "وسائط")
         };
       }
       giftMode = false;
-      document.getElementById("giftToggleBtn").classList.remove("btn-gift-active");
+      document.getElementById("giftToggleBtn").classList.remove("active");
       clearReply();
 
       messages.push(msg);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
       lastFbSignature = JSON.stringify(messages);
-      renderMessages();
+      renderMessages(true);
       await fbPushMessages(messages);
     }
 
@@ -1002,7 +1153,7 @@
     async function toggleVoiceRecord() {
       if (mediaRecorder && mediaRecorder.state === "recording") { finishVoice(); return; }
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
         recChunks = [];
         mediaRecorder = new MediaRecorder(stream);
         mediaRecorder.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
@@ -1056,8 +1207,9 @@
     function finishVoice() { if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop(); }
     function cancelVoice() { recChunks = []; if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop(); }
 
-    function renderMessages() {
+    function renderMessages(scrollToBottom = false) {
       const box = document.getElementById("messagesList");
+      const prevScrollTop = box.scrollTop;
       box.innerHTML = "";
       const myName = currentUser ? currentUser.name : "سيداحمد";
       let marked = false;
@@ -1081,16 +1233,21 @@
 
         let bodyHtml = "";
         if (m.isGift && !m.opened) {
-          bodyHtml = `<div>🎁 لديك هدية خاصة!</div><button class="btn" style="margin-top:8px;padding:8px 12px;font-size:13px" data-open-gift="${m.id}">افتح</button>`;
+          bodyHtml = `<div>لديك هدية خاصة!</div><button class="btn" style="margin-top:8px;padding:8px 12px;font-size:13px" data-open-gift="${m.id}">افتح</button>`;
         } else {
-          const prefix = m.isGift ? "🎁 " : "";
           if (m.type === "image") bodyHtml = `<img src="${m.src}" onclick="openLightbox('img','${m.src}')" />`;
           else if (m.type === "video") bodyHtml = `<video src="${m.src}" controls playsinline onclick="openLightbox('video','${m.src}')"></video>`;
           else if (m.type === "audio") {
-            const bars = Array.from({ length: 16 }, () => `<span style="height:${25 + Math.floor(Math.random()*70)}%"></span>`).join("");
-            bodyHtml = `<div class="voice-player"><button class="voice-play-btn" onclick="playVoice(this,'${m.src}')">▶</button><div class="voice-bars">${bars}</div></div>`;
+            const bars = Array.from({ length: 14 }, () => `<span style="height:${25 + Math.floor(Math.random()*70)}%"></span>`).join("");
+            bodyHtml = `<div class="voice-player">
+              <button type="button" class="strawberry-btn" data-playing="0" onclick="toggleVoiceMessage(this,'${m.src}')">
+                <span class="icon">🍓</span>
+                <span class="label">تشغيل</span>
+              </button>
+              <div class="voice-bars">${bars}</div>
+            </div>`;
           } else {
-            bodyHtml = `<div>${prefix}${escapeHtml(m.text || "")}</div>`;
+            bodyHtml = `<div>${escapeHtml(m.text || "")}</div>`;
           }
         }
 
@@ -1110,7 +1267,7 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
             fbPushMessages(messages);
             spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
-            renderMessages();
+            renderMessages(false);
           });
         }
 
@@ -1128,7 +1285,12 @@
 
         box.appendChild(div);
       });
-      box.scrollTop = box.scrollHeight;
+
+      if (scrollToBottom) {
+        requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+      } else {
+        box.scrollTop = prevScrollTop;
+      }
     }
 
     document.addEventListener("pointerdown", (e) => {
@@ -1142,7 +1304,7 @@
       if (!m) return;
       replyToMsg = m;
       document.getElementById("replyPreviewSender").textContent = "الرد على " + m.sender;
-      document.getElementById("replyPreviewText").textContent = m.isGift && !m.opened ? "🎁 هدية خاصة" : (m.text || "وسائط");
+      document.getElementById("replyPreviewText").textContent = m.isGift && !m.opened ? "هدية خاصة" : (m.text || "وسائط");
       document.getElementById("replyPreview").classList.add("active");
     }
     async function ctxCopy() {
@@ -1166,7 +1328,7 @@
         m.text = val; m.edited = true;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
         fbPushMessages(messages);
-        renderMessages();
+        renderMessages(false);
         showToast("تم التعديل");
       }
       closeEditModal();
@@ -1176,62 +1338,234 @@
       messages = messages.filter(x => x.id !== selectedMsgId);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
       fbPushMessages(messages);
-      renderMessages();
+      renderMessages(false);
       showToast("تم الحذف");
     }
 
-    function playVoice(btn, src) {
-      const audio = new Audio(src);
-      btn.textContent = "⏸";
-      audio.play();
-      audio.onended = () => { btn.textContent = "▶"; };
+    // Unified single voice message player (no stacking / no echo)
+    function stopCurrentVoice() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      if (currentVoiceBtn) {
+        const lbl = currentVoiceBtn.querySelector(".label");
+        if (lbl) lbl.textContent = "تشغيل";
+        currentVoiceBtn.dataset.playing = "0";
+        currentVoiceBtn.classList.remove("active");
+        currentVoiceBtn = null;
+      }
     }
+
+    function toggleVoiceMessage(btn, src) {
+      if (btn.dataset.playing === "1" && currentAudio) {
+        stopCurrentVoice();
+        return;
+      }
+      stopCurrentVoice();
+      const audio = new Audio(src);
+      currentAudio = audio;
+      currentVoiceBtn = btn;
+      const lbl = btn.querySelector(".label");
+      if (lbl) lbl.textContent = "إيقاف";
+      btn.dataset.playing = "1";
+      btn.classList.add("active");
+      audio.play().catch(() => stopCurrentVoice());
+      audio.onended = () => stopCurrentVoice();
+    }
+
     function openLightbox(kind, src) {
       const body = document.getElementById("lightboxBody");
       body.innerHTML = kind === "img" ? `<img src="${src}" />` : `<video src="${src}" controls autoplay playsinline></video>`;
       document.getElementById("lightbox").classList.add("active");
     }
+
+    // GAME + Synced Answers
+    let currentGameState = { category: "romantic", question: "", answers: [] };
+
     function selectCat(cat, el) {
       currentCat = cat;
       document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
       el.classList.add("active");
       nextQuestion(false);
     }
-    function nextQuestion(addScore) {
+
+    async function nextQuestion(addScore) {
       if (addScore) { score += 10; document.getElementById("scoreBadge").textContent = `النقاط: ${score}`; }
       const list = QUESTIONS[currentCat];
       const labels = { romantic: "سؤال رومانسي", bold: "سؤال جريء", funny: "سؤال مضحك", challenge: "تحدي" };
+      const q = list[Math.floor(Math.random() * list.length)];
       document.getElementById("qCategory").textContent = labels[currentCat];
-      document.getElementById("qText").textContent = list[Math.floor(Math.random() * list.length)];
+      document.getElementById("qText").textContent = q;
+      currentGameState = { category: currentCat, question: q, answers: [] };
+      renderGameState(currentGameState);
+      await fbPut(ROOM_GAME_PATH, currentGameState);
     }
-    async function startCall(mode) {
-      document.getElementById("callModal").classList.add("active");
-      document.getElementById("callPeerName").textContent = currentUser ? `${currentUser.partner} ${currentUser.partnerSymbol}` : "فراولة ❤️";
-      document.getElementById("callStatus").textContent = mode === "video" ? "مكالمة فيديو..." : "مكالمة صوتية...";
-      document.getElementById("audioCallBadge").style.display = mode === "video" ? "none" : "block";
-      document.getElementById("localVideo").style.display = mode === "video" ? "block" : "none";
+
+    async function sendGameAnswer() {
+      const input = document.getElementById("gameAnswerInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      const answer = {
+        sender: currentUser ? currentUser.name : "سيداحمد",
+        text,
+        time: Date.now()
+      };
+      if (!Array.isArray(currentGameState.answers)) currentGameState.answers = [];
+      currentGameState.answers.push(answer);
+      renderGameState(currentGameState);
+      await fbPut(ROOM_GAME_PATH, currentGameState);
+      showToast("تم إرسال جوابك");
+    }
+
+    function renderGameState(state) {
+      const labels = { romantic: "سؤال رومانسي", bold: "سؤال جريء", funny: "سؤال مضحك", challenge: "تحدي" };
+      if (state.question) {
+        document.getElementById("qCategory").textContent = labels[state.category] || "سؤال";
+        document.getElementById("qText").textContent = state.question;
+      }
+      const box = document.getElementById("gameAnswersList");
+      const answers = Array.isArray(state.answers) ? state.answers : [];
+      if (!answers.length) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);font-weight:700">لا توجد أجوبة بعد، اكتب جوابك ليصل للطرف الآخر.</div>`;
+        return;
+      }
+      box.innerHTML = answers.map(a => `<div class="answer-item"><strong>${escapeHtml(a.sender)}:</strong> ${escapeHtml(a.text)}</div>`).join("");
+    }
+
+    async function pollGame() {
       try {
-        localStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: mode === "video" ? { facingMode, width: { ideal: 720 }, height: { ideal: 1280 } } : false
-        });
-        if (mode === "video") document.getElementById("localVideo").srcObject = localStream;
+        const res = await fetch(fbUrl(ROOM_GAME_PATH), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+        const sig = JSON.stringify(data);
+        if (sig !== lastGameSignature) {
+          lastGameSignature = sig;
+          currentGameState = data;
+          renderGameState(data);
+        }
+      } catch (_) {}
+    }
+
+    // VOICE-ONLY CALLS + IN-APP RINGING BANNER + CALL LOG
+    async function pollCalls() {
+      try {
+        const res = await fetch(fbUrl(ROOM_CALLS_PATH), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const sig = JSON.stringify(data || {});
+        if (sig === lastCallsSignature) return;
+        lastCallsSignature = sig;
+
+        const list = data ? Object.values(data).filter(Boolean).sort((a, b) => b.time - a.time) : [];
+        renderCallLog(list);
+
+        if (!currentUser) return;
+        const incoming = list.find(c => c.status === "ringing" && c.callee === currentUser.name && (Date.now() - c.time < 60000));
+        if (incoming && !activeCallId) {
+          incomingCallData = incoming;
+          document.getElementById("incomingCallerName").textContent = `مكالمة واردة من ${incoming.caller}`;
+          document.getElementById("incomingBanner").classList.add("active");
+        } else {
+          document.getElementById("incomingBanner").classList.remove("active");
+          incomingCallData = null;
+        }
+      } catch (_) {}
+    }
+
+    function renderCallLog(list) {
+      const box = document.getElementById("callLogList");
+      if (!box) return;
+      if (!list.length) {
+        box.innerHTML = "لا توجد مكالمات بعد.";
+        return;
+      }
+      box.innerHTML = list.slice(0, 8).map(c => {
+        const t = new Date(c.time).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+        const statusLabel = c.status === "ringing" ? "ترن" : (c.status === "accepted" ? "تم الرد" : (c.status === "rejected" ? "مرفوضة" : "منتهية"));
+        return `<div class="call-log-item"><span>🍓 ${escapeHtml(c.caller)} ← ${escapeHtml(c.callee)}</span><span>${statusLabel} · ${t}</span></div>`;
+      }).join("");
+    }
+
+    async function startVoiceCall() {
+      if (!currentUser) return;
+      stopCurrentVoice();
+      activeCallId = "call_" + Date.now();
+      document.getElementById("callModal").classList.add("active");
+      document.getElementById("callPeerName").textContent = `${currentUser.partner} ${currentUser.partnerSymbol}`;
+      document.getElementById("callStatus").textContent = "جاري الرنين... (مكالمة صوتية فقط)";
+
+      const callObj = {
+        id: activeCallId,
+        caller: currentUser.name,
+        callee: currentUser.partner,
+        status: "ringing",
+        time: Date.now()
+      };
+      await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}`, callObj);
+
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
       } catch {
-        document.getElementById("callStatus").textContent = "تعذر تشغيل الكاميرا/الميكروفون";
+        document.getElementById("callStatus").textContent = "تعذر تشغيل الميكروفون";
       }
     }
-    async function switchCamera() { facingMode = facingMode === "user" ? "environment" : "user"; endCall(false); await startCall("video"); }
-    function toggleMute() {
-      if (!localStream) return;
-      isMuted = !isMuted;
-      localStream.getAudioTracks().forEach(t => t.enabled = !isMuted);
-      document.getElementById("muteBtn").textContent = isMuted ? "🔇" : "🎤";
+
+    async function acceptIncomingCall() {
+      if (!incomingCallData) return;
+      activeCallId = incomingCallData.id;
+      document.getElementById("incomingBanner").classList.remove("active");
+      document.getElementById("callModal").classList.add("active");
+      document.getElementById("callPeerName").textContent = incomingCallData.caller;
+      document.getElementById("callStatus").textContent = "تم قبول المكالمة (صوت فقط)";
+      await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}/status`, "accepted");
+      try {
+        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      } catch {
+        document.getElementById("callStatus").textContent = "تعذر تشغيل الميكروفون";
+      }
     }
-    function endCall(closeModal = true) {
+
+    async function rejectIncomingCall() {
+      if (!incomingCallData) return;
+      const cid = incomingCallData.id;
+      document.getElementById("incomingBanner").classList.remove("active");
+      incomingCallData = null;
+      await fbPut(`${ROOM_CALLS_PATH}/${cid}/status`, "rejected");
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      if (localStream) localStream.getAudioTracks().forEach(t => t.enabled = !isMuted);
+      const btn = document.getElementById("btnMic");
+      if (btn) btn.classList.toggle("active", isMuted);
+      showToast(isMuted ? "تم كتم المايك" : "تم تشغيل المايك");
+    }
+
+    function toggleSpeaker() {
+      isSpeakerOn = !isSpeakerOn;
+      const btn = document.getElementById("btnSpeaker");
+      if (btn) btn.classList.toggle("active", isSpeakerOn);
+      showToast(isSpeakerOn ? "مكبر الصوت مفعّل" : "مكبر الصوت متوقف");
+    }
+
+    async function endCall() {
       if (localStream) localStream.getTracks().forEach(t => t.stop());
       localStream = null;
-      if (closeModal) document.getElementById("callModal").classList.remove("active");
+      if (activeCallId) {
+        await fbPut(`${ROOM_CALLS_PATH}/${activeCallId}/status`, "ended");
+        activeCallId = null;
+      }
+      isMuted = false;
+      isSpeakerOn = false;
+      document.getElementById("btnMic").classList.remove("active");
+      document.getElementById("btnSpeaker").classList.remove("active");
+      document.getElementById("callModal").classList.remove("active");
     }
+
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
     }
