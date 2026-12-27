@@ -20,7 +20,7 @@
       --mine: #ffe4ec;
       --other: #ffffff;
       --shadow: 0 12px 30px rgba(225, 29, 72, 0.12);
-      --chat-wallpaper: radial-gradient(circle at 20% 20%, rgba(255, 228, 236, 0.85), transparent 55%), radial-gradient(circle at 80% 80%, rgba(255, 194, 214, 0.55), transparent 55%), var(--chat-bg);
+      --chat-wallpaper: radial-gradient(circle at 20% 20%, rgba(255, 228, 236, 0.9), transparent 55%), linear-gradient(180deg, #fff5f8, #ffeef4);
     }
 
     body[data-theme="dark"] {
@@ -46,26 +46,42 @@
     .screen { display: none; flex: 1; flex-direction: column; min-height: 100dvh; padding-bottom: 84px; }
     .screen.active { display: flex; }
 
+    /* SVG Icons & Depth Buttons */
+    .ic { width: 20px; height: 20px; display: block; flex-shrink: 0; }
+    .ic-sm { width: 16px; height: 16px; display: block; flex-shrink: 0; }
+    .ic-lg { width: 42px; height: 42px; display: block; }
+
     .strawberry-btn {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; background: var(--pink-soft); border: 1.5px solid var(--pink);
-      border-radius: 14px; padding: 6px 10px; min-width: 58px; color: var(--pink-dark);
-      font-family: inherit; cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
+      gap: 3px; background: linear-gradient(180deg, #ffffff 0%, var(--pink-soft) 100%);
+      border: 1.5px solid var(--pink); border-radius: 14px; padding: 6px 10px; min-width: 58px;
+      color: var(--pink-dark); font-family: inherit; cursor: pointer;
+      box-shadow: 0 3px 0 rgba(190, 18, 60, 0.14), 0 6px 14px rgba(225, 29, 72, 0.12);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .strawberry-btn:active { transform: scale(0.95); }
-    .strawberry-btn .icon { font-size: 20px; line-height: 1; }
+    body[data-theme="dark"] .strawberry-btn {
+      background: linear-gradient(180deg, #4b2334 0%, var(--pink-soft) 100%);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+    }
+    .strawberry-btn:active { transform: translateY(2px) scale(0.96); box-shadow: 0 1px 0 rgba(190, 18, 60, 0.14); }
     .strawberry-btn .label { font-size: 11px; font-weight: 800; color: var(--pink-dark); line-height: 1.1; white-space: nowrap; }
-    .strawberry-btn.active { background: var(--pink); }
+    .strawberry-btn.active { background: linear-gradient(180deg, #fb7185 0%, var(--pink) 100%); color: #fff; }
     .strawberry-btn.active .label { color: #fff; }
-    .strawberry-btn.recording { background: #be123c; border-color: #be123c; animation: pulseRec 1s infinite; }
+    .strawberry-btn.recording { background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%); border-color: #be123c; color: #fff; animation: pulseRec 1s infinite; }
     .strawberry-btn.recording .label { color: #fff; }
     @keyframes pulseRec { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
     .login-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px; gap: 16px; background: radial-gradient(circle at top, #ffd6e4 0%, var(--bg) 60%); }
     .hero-card { background: var(--card); border: 2px solid var(--border); border-radius: 28px; padding: 24px 20px; text-align: center; box-shadow: var(--shadow); }
-    .avatar-badge { width: 76px; height: 76px; margin: 0 auto 10px; border-radius: 50%; background: var(--pink-soft); border: 3px solid var(--pink); display: grid; place-items: center; font-size: 38px; }
+    .avatar-badge {
+      width: 82px; height: 82px; margin: 0 auto 10px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, var(--pink-soft) 72%);
+      border: 3px solid var(--pink); display: grid; place-items: center;
+      box-shadow: inset 0 -4px 10px rgba(225, 29, 72, 0.18), 0 8px 18px rgba(225, 29, 72, 0.18);
+    }
     .input { width: 100%; padding: 13px 15px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--card); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 700; outline: none; }
-    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 16px; background: var(--pink); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 18px rgba(225, 29, 72, 0.25); }
+    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 16px; background: linear-gradient(180deg, #fb7185 0%, var(--pink) 100%); color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 var(--pink-dark), 0 10px 20px rgba(225, 29, 72, 0.25); }
+    .btn:active { transform: translateY(2px); }
     .btn.secondary { background: var(--pink-soft); color: var(--pink-dark); box-shadow: none; }
 
     .welcome-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; gap: 18px; background: linear-gradient(180deg, #ffe3ec 0%, var(--bg) 70%); }
@@ -74,53 +90,77 @@
 
     .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; gap: 8px; }
     .user-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .mini-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--pink-soft); border: 2px solid var(--pink); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .mini-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, var(--pink-soft) 75%);
+      border: 2px solid var(--pink); display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: inset 0 -2px 6px rgba(225, 29, 72, 0.16);
+    }
 
     .home-grid { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .couple-banner { background: var(--card); border: 2px solid var(--border); border-radius: 24px; padding: 20px; text-align: center; box-shadow: var(--shadow); }
-    .menu-btn { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--border); font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer; }
+    .menu-btn { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--border); font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.04); }
 
     .chat-messages {
       flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 10px;
       overflow-y: auto; background: var(--chat-wallpaper);
       background-size: cover; background-position: center;
-      max-height: calc(100dvh - 245px);
+      max-height: calc(100dvh - 252px);
     }
     .msg {
       max-width: 82%; padding: 9px 12px; border-radius: 18px; background: var(--other);
       border: 1px solid var(--border); align-self: flex-start; font-size: 15px; font-weight: 700;
       line-height: 1.5; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
     .msg.mine { background: var(--mine); align-self: flex-end; }
     .msg.pressing { transform: scale(0.97); box-shadow: 0 0 0 2px var(--pink); }
-    .msg-sender { font-size: 11px; font-weight: 800; color: var(--pink-dark); margin-bottom: 3px; }
+    .msg-sender { font-size: 11px; font-weight: 800; color: var(--pink-dark); margin-bottom: 3px; display: flex; align-items: center; gap: 4px; }
+    .msg-reply-box {
+      background: rgba(225, 29, 72, 0.08); border-right: 3px solid var(--pink);
+      border-radius: 10px; padding: 5px 8px; margin-bottom: 6px; font-size: 12px; color: var(--muted);
+    }
     .msg-footer { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 4px; }
     .read-tick { font-weight: 800; letter-spacing: -1px; color: var(--muted); }
     .read-tick.delivered { color: #64748b; }
     .read-tick.seen { color: #0284c7; }
 
+    .typing-pill {
+      display: none; align-self: flex-start; align-items: center; gap: 6px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 12px; font-size: 12px; font-weight: 800; color: var(--pink-dark);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .typing-pill.active { display: inline-flex; }
+    .typing-dots span { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--pink); margin: 0 1px; animation: dotBounce 1.1s infinite; }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dotBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
+
     .voice-player {
       display: flex; align-items: center; gap: 8px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--border); border-radius: 14px; padding: 6px 10px; min-width: 190px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border); border-radius: 14px; padding: 6px 10px; min-width: 196px;
     }
-    body[data-theme="dark"] .voice-player { background: rgba(0, 0, 0, 0.25); }
+    body[data-theme="dark"] .voice-player { background: rgba(0, 0, 0, 0.28); }
     .voice-play-btn {
       width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: var(--pink); color: #fff; font-size: 14px; font-weight: 800;
+      background: linear-gradient(180deg, #fb7185 0%, var(--pink) 100%); color: #fff; font-size: 14px; font-weight: 800;
       cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.28);
     }
     .voice-track { flex: 1; display: flex; flex-direction: column; gap: 4px; }
     .voice-seek { width: 100%; accent-color: var(--pink); cursor: pointer; height: 4px; margin: 0; }
     .voice-meta { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: var(--muted); }
 
-    .rec-bar {
+    .reply-bar, .rec-bar {
       display: none; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 10px; border-radius: 14px; background: #ffe4e6; color: #be123c;
-      font-size: 12px; font-weight: 800;
+      padding: 6px 10px; border-radius: 14px; font-size: 12px; font-weight: 800;
     }
+    .reply-bar { background: var(--pink-soft); color: var(--pink-dark); border-right: 3px solid var(--pink); }
+    .reply-bar.active { display: flex; }
+    .rec-bar { background: #ffe4e6; color: #be123c; }
     .rec-bar.active { display: flex; }
 
     .emoji-bar { display: none; flex-wrap: wrap; gap: 6px; padding: 6px; background: var(--bg); border-radius: 14px; border: 1px solid var(--border); }
@@ -130,6 +170,31 @@
     .composer { padding: 8px 10px; background: var(--card); border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
     .composer-row { display: flex; align-items: center; gap: 6px; }
     .composer input[type="text"] { flex: 1; min-width: 0; padding: 11px 13px; border-radius: 18px; border: 1.5px solid var(--border); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 700; outline: none; }
+
+    /* WhatsApp-style Slide-Down Banner Notification */
+    .wa-notif {
+      position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      width: calc(100% - 20px); max-width: 458px;
+      background: rgba(34, 18, 25, 0.96); backdrop-filter: blur(14px);
+      color: #fff; border: 1.5px solid rgba(251, 113, 133, 0.55);
+      border-radius: 20px; padding: 10px 14px; z-index: 150;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.38);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .wa-notif.show { transform: translateX(-50%) translateY(0); }
+    .wa-notif-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--pink-soft); border: 2px solid var(--pink);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .wa-notif-body { flex: 1; min-width: 0; text-align: right; }
+    .wa-notif-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .wa-notif-sender { font-size: 13px; font-weight: 800; color: #fda4af; }
+    .wa-notif-time { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.65); }
+    .wa-notif-text { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 
     .salawat-toast {
       position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-16px); opacity: 0; pointer-events: none;
@@ -161,17 +226,74 @@
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--card); border-top: 1px solid var(--border); display: none; grid-template-columns: repeat(3, 1fr); padding: 6px; gap: 6px; z-index: 30; }
     .bottom-nav.active { display: grid; }
     .nav-item { border: 1.5px solid var(--border); background: var(--pink-soft); color: var(--pink-dark); border-radius: 14px; padding: 6px 4px; font-family: inherit; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
-    .nav-item.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .nav-item.active { background: linear-gradient(180deg, #fb7185 0%, var(--pink) 100%); color: #fff; border-color: var(--pink); }
   </style>
 </head>
 <body data-theme="pink">
+  <!-- Reusable SVG Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="ico-berry" viewBox="0 0 32 32">
+      <path d="M16 6c2-3 6-3 7-1-2 1-3 2-3 3 3-1 6 0 6 2-2 1-4 1-6 0 2 2 2 4 0 5-2-1-3-3-4-4-1 1-2 3-4 4-2-1-2-3 0-5-2 1-4 1-6-1 0-2 3-3 6-2 0-1-1-2-3-3 1-2 5-2 7 1z" fill="#16a34a"/>
+      <path d="M16 11c6.5 0 10.5 4.2 9.5 9.8-.9 4.8-5.6 8.7-9.5 8.7s-8.6-3.9-9.5-8.7C5.5 15.2 9.5 11 16 11z" fill="#e11d48"/>
+      <ellipse cx="12.5" cy="16.5" rx="2" ry="3.2" fill="#fda4af" opacity="0.65"/>
+      <circle cx="16" cy="17" r="0.9" fill="#ffe4e6"/><circle cx="12.5" cy="21" r="0.9" fill="#ffe4e6"/><circle cx="19.5" cy="21" r="0.9" fill="#ffe4e6"/><circle cx="16" cy="24.5" r="0.9" fill="#ffe4e6"/>
+    </symbol>
+    <symbol id="ico-apple" viewBox="0 0 32 32">
+      <path d="M16 7c1-3 4-4 6-3-1 2-2 3-4 4 2 0 4 1 5 3-2 1-4 1-5 0" fill="#15803d"/>
+      <path d="M16 11.5c3.2-1.8 7.6-1 9.4 2.8 1.9 4 0.7 10.5-3.4 13.4-1.8 1.3-3.6 1.2-5 0.5-1.4 0.7-3.2 0.8-5-0.5-4.1-2.9-5.3-9.4-3.4-13.4 1.8-3.8 6.2-4.6 9.4-2.8z" fill="#22c55e"/>
+      <ellipse cx="12" cy="16.5" rx="1.8" ry="3.2" fill="#bbf7d0" opacity="0.75"/>
+    </symbol>
+    <symbol id="ico-chat" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4.2 3.6c-.5.4-1.3.1-1.3-.6V5.5z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-home" viewBox="0 0 24 24">
+      <path d="M3.5 10.8 12 3.5l8.5 7.3V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1v-9.2z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-palette" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H12a1.5 1.5 0 0 1 0-3h4.5A4.5 4.5 0 0 0 21 9.5 6.5 6.5 0 0 0 12 3z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="8.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="ico-mic" viewBox="0 0 24 24">
+      <rect x="8.5" y="3.5" width="7" height="11" rx="3.5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="ico-send" viewBox="0 0 24 24">
+      <path d="M21 3 3.5 10.5l7.2 2.8L18.5 6l-7.3 9.2 2.8 7.3L21 3z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ico-smile" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.9"/>
+      <circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/>
+      <path d="M8.5 14.5c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="ico-back" viewBox="0 0 24 24">
+      <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="ico-logout" viewBox="0 0 24 24">
+      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+  </svg>
+
+  <!-- WhatsApp-style Slide-Down Notification Banner -->
+  <div id="waNotif" class="wa-notif" onclick="handleWaNotifClick()">
+    <div class="wa-notif-avatar" id="waNotifAvatar">
+      <svg class="ic"><use href="#ico-berry"/></svg>
+    </div>
+    <div class="wa-notif-body">
+      <div class="wa-notif-top">
+        <span class="wa-notif-sender" id="waNotifSender">فراولة</span>
+        <span class="wa-notif-time" id="waNotifTime">الآن</span>
+      </div>
+      <div class="wa-notif-text" id="waNotifText">رسالة جديدة</div>
+    </div>
+  </div>
+
   <div id="salawatToast" class="salawat-toast" aria-live="polite"></div>
 
   <div class="app-shell">
     <section id="loginScreen" class="screen active">
       <div class="login-wrap">
         <div class="hero-card">
-          <div class="avatar-badge">🍓</div>
+          <div class="avatar-badge"><svg class="ic-lg"><use href="#ico-berry"/></svg></div>
           <h1 style="margin:0;color:var(--pink-dark)">فراولة</h1>
           <form id="loginForm" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
             <input id="codeInput" class="input" type="text" placeholder="أدخل الرمز (هدى أو سيداحمد)" autocomplete="off" required />
@@ -184,8 +306,8 @@
 
     <section id="welcomeScreen" class="screen">
       <div class="welcome-wrap">
-        <div class="avatar-badge" style="width:104px;height:104px;font-size:52px">🙈</div>
-        <h2 class="welcome-title">عروصنا شحالك 🙈🍓</h2>
+        <div class="avatar-badge" style="width:104px;height:104px"><svg style="width:58px;height:58px"><use href="#ico-berry"/></svg></div>
+        <h2 class="welcome-title">عروصنا شحالك</h2>
         <p class="welcome-sub">أهلاً بكِ يا فراولتنا الغالية.</p>
         <button class="btn" style="max-width:260px" onclick="goScreen('chatScreen')">دخول إلى المحادثة</button>
       </div>
@@ -194,24 +316,24 @@
     <section id="homeScreen" class="screen">
       <div class="topbar">
         <div class="user-meta">
-          <div class="mini-avatar" id="homeAvatar">🍓</div>
+          <div class="mini-avatar" id="homeAvatar"></div>
           <div>
-            <div style="font-weight:800;font-size:15px" id="homeTitle">سيداحمد ❤️ فراولة</div>
+            <div style="font-weight:800;font-size:15px" id="homeTitle">سيداحمد · فراولة</div>
             <div style="font-size:11px;color:var(--muted);font-weight:700" id="homeRole">متصل الآن</div>
           </div>
         </div>
         <button type="button" class="strawberry-btn" onclick="logout()">
-          <span class="icon">🍏</span>
+          <svg class="ic"><use href="#ico-logout"/></svg>
           <span class="label">خروج</span>
         </button>
       </div>
       <div class="home-grid">
         <div class="couple-banner">
-          <div style="font-size:36px" id="coupleSymbols">🍓 ❤️ 🍏</div>
-          <div style="font-weight:800;font-size:18px;margin-top:6px">سيداحمد ❤️ هدى</div>
+          <div id="coupleSymbols" style="display:flex;justify-content:center;align-items:center;gap:10px"></div>
+          <div style="font-weight:800;font-size:18px;margin-top:8px">سيداحمد · هدى</div>
         </div>
-        <button class="menu-btn" onclick="goScreen('chatScreen')"><span>🍓 الدردشة</span><span>←</span></button>
-        <button class="menu-btn" onclick="goScreen('settingsScreen')"><span>🍓 الإعدادات والخلفية</span><span>←</span></button>
+        <button class="menu-btn" onclick="goScreen('chatScreen')"><span>الدردشة</span><span>←</span></button>
+        <button class="menu-btn" onclick="goScreen('settingsScreen')"><span>الإعدادات والخلفية</span><span>←</span></button>
       </div>
     </section>
 
@@ -219,17 +341,17 @@
       <div class="topbar">
         <div class="user-meta">
           <button type="button" class="strawberry-btn" onclick="goScreen('homeScreen')">
-            <span class="icon">🍓</span>
+            <svg class="ic"><use href="#ico-back"/></svg>
             <span class="label">رجوع</span>
           </button>
-          <div class="mini-avatar" id="partnerAvatar">🍓</div>
+          <div class="mini-avatar" id="partnerAvatar"></div>
           <div>
             <div style="font-weight:800;font-size:14px" id="partnerName">فراولة</div>
             <div style="font-size:11px;color:var(--muted);font-weight:700" id="syncStatus">متصل بـ Firebase</div>
           </div>
         </div>
         <button type="button" class="strawberry-btn" onclick="goScreen('settingsScreen')">
-          <span class="icon">🎨</span>
+          <svg class="ic"><use href="#ico-palette"/></svg>
           <span class="label">الخلفية</span>
         </button>
       </div>
@@ -237,6 +359,14 @@
       <div id="messagesList" class="chat-messages"></div>
 
       <div class="composer">
+        <div id="typingPill" class="typing-pill">
+          <span id="typingLabel">يكتب الآن</span>
+          <span class="typing-dots"><span></span><span></span><span></span></span>
+        </div>
+        <div id="replyBar" class="reply-bar">
+          <span id="replyBarText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">رد على رسالة</span>
+          <button type="button" class="btn secondary" style="padding:3px 9px;font-size:11px;width:auto" onclick="cancelReply()">إلغاء</button>
+        </div>
         <div id="recBar" class="rec-bar">
           <span id="recTimerText">جاري تسجيل الفويس... 00:00</span>
           <div style="display:flex;gap:6px">
@@ -258,16 +388,16 @@
         </div>
         <div class="composer-row">
           <button type="button" class="strawberry-btn" onclick="toggleEmojiBar()">
-            <span class="icon">😊</span>
+            <svg class="ic"><use href="#ico-smile"/></svg>
             <span class="label">إيموجي</span>
           </button>
           <button type="button" class="strawberry-btn" id="voiceBtn" onclick="toggleVoiceRecording()">
-            <span class="icon">🎤</span>
+            <svg class="ic"><use href="#ico-mic"/></svg>
             <span class="label">فويس</span>
           </button>
-          <input id="msgInput" type="text" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendText();}" />
+          <input id="msgInput" type="text" placeholder="اكتب رسالة..." oninput="handleTypingInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();sendText();}" />
           <button type="button" class="strawberry-btn active" onclick="sendText()">
-            <span class="icon">🍓</span>
+            <svg class="ic"><use href="#ico-send"/></svg>
             <span class="label">إرسال</span>
           </button>
         </div>
@@ -278,13 +408,18 @@
       <div class="topbar">
         <div class="user-meta">
           <button type="button" class="strawberry-btn" onclick="goScreen('chatScreen')">
-            <span class="icon">🍓</span>
+            <svg class="ic"><use href="#ico-back"/></svg>
             <span class="label">رجوع</span>
           </button>
           <div style="font-weight:800">الإعدادات وخلفية المراسلة</div>
         </div>
       </div>
       <div class="settings-list">
+        <div class="setting-box">
+          <div style="font-weight:800">تنبيهات الرسائل</div>
+          <button class="btn secondary" onclick="enableBrowserNotifications()">تفعيل إشعارات Safari (عند الإمكان)</button>
+          <button class="btn secondary" onclick="triggerWaNotification('فراولة', 'رسالة تجريبية بأسلوب واتساب', true)">تجربة إشعار + صوت نقرة</button>
+        </div>
         <div class="setting-box">
           <div style="font-weight:800">المظهر العام</div>
           <div class="theme-row">
@@ -312,14 +447,15 @@
     </section>
 
     <nav id="bottomNav" class="bottom-nav">
-      <button class="nav-item" data-target="chatScreen" onclick="goScreen('chatScreen')"><span>🍓</span><span>الدردشة</span></button>
-      <button class="nav-item" data-target="homeScreen" onclick="goScreen('homeScreen')"><span>🍓</span><span>الرئيسية</span></button>
-      <button class="nav-item" data-target="settingsScreen" onclick="goScreen('settingsScreen')"><span>🎨</span><span>الخلفية</span></button>
+      <button class="nav-item" data-target="chatScreen" onclick="goScreen('chatScreen')"><svg class="ic"><use href="#ico-chat"/></svg><span>الدردشة</span></button>
+      <button class="nav-item" data-target="homeScreen" onclick="goScreen('homeScreen')"><svg class="ic"><use href="#ico-home"/></svg><span>الرئيسية</span></button>
+      <button class="nav-item" data-target="settingsScreen" onclick="goScreen('settingsScreen')"><svg class="ic"><use href="#ico-palette"/></svg><span>الخلفية</span></button>
     </nav>
   </div>
 
   <div id="msgMenuBackdrop" class="msg-menu-backdrop" onclick="if(event.target===this)closeMsgMenu()">
     <div class="msg-menu">
+      <button type="button" class="msg-menu-btn" onclick="replySelectedMessage()">رد على الرسالة</button>
       <button type="button" class="msg-menu-btn" id="menuCopyBtn" onclick="copySelectedMessage()">نسخ الرسالة</button>
       <button type="button" class="msg-menu-btn" id="menuEditBtn" onclick="editSelectedMessage()">تعديل الرسالة</button>
       <button type="button" class="msg-menu-btn danger" id="menuDeleteBtn" onclick="deleteSelectedMessage()">حذف الرسالة</button>
@@ -333,7 +469,8 @@
     const FIREBASE_DB = "https://farawle-5106d-default-rtdb.firebaseio.com";
     const ROOM_MESSAGES_PATH = "rooms/farawla/messages";
     const ROOM_READ_PATH = "rooms/farawla/readState";
-    const STORAGE_KEY = "strawberry_chat_messages_v2";
+    const ROOM_TYPING_PATH = "rooms/farawla/typingState";
+    const STORAGE_KEY = "strawberry_chat_messages_v4";
     const WP_KEY = "strawberry_chat_wallpaper_v1";
 
     const WALLPAPERS = {
@@ -345,17 +482,35 @@
     };
 
     const PROFILES = {
-      "هدى": { name: "هدى", role: "فراولة", symbol: "🍓", partner: "سيداحمد", partnerSymbol: "🍏", isHuda: true },
-      "فراولة": { name: "هدى", role: "فراولة", symbol: "🍓", partner: "سيداحمد", partnerSymbol: "🍏", isHuda: true },
-      "سيداحمد": { name: "سيداحمد", role: "سيداحمد", symbol: "🍏", partner: "هدى", partnerSymbol: "🍓", isHuda: false }
+      "هدى": { name: "هدى", role: "فراولة", iconId: "ico-berry", partner: "سيداحمد", partnerIconId: "ico-apple", isHuda: true },
+      "فراولة": { name: "هدى", role: "فراولة", iconId: "ico-berry", partner: "سيداحمد", partnerIconId: "ico-apple", isHuda: true },
+      "سيداحمد": { name: "سيداحمد", role: "سيداحمد", iconId: "ico-apple", partner: "هدى", partnerIconId: "ico-berry", isHuda: false }
     };
+
+    const CLIENT_ID_KEY = "strawberry_client_id_v1";
+    function getClientId() {
+      let cid = localStorage.getItem(CLIENT_ID_KEY);
+      if (!cid) {
+        cid = "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem(CLIENT_ID_KEY, cid);
+      }
+      return cid;
+    }
+    const CLIENT_ID = getClientId();
 
     let currentUser = null;
     let messages = loadLocalMessages();
     let readState = {};
+    let typingState = {};
     let selectedMsgId = null;
+    let replyingTo = null;
     let isSending = false;
     let pollTimer = null;
+    let lastNotifiedMsgId = null;
+    let typingDebounce = null;
+    let audioCtx = null;
+    let deletedIds = loadDeletedIds();
+    let hasSyncedOnce = false;
 
     let mediaRecorder = null;
     let audioChunks = [];
@@ -369,15 +524,36 @@
     function loadLocalMessages() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } }
     function fbUrl(path) { return `${FIREBASE_DB.replace(/\/+$/, "")}/${path}.json`; }
 
-    async function fbPut(path, data) {
-      const res = await fetch(fbUrl(path), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      if (!res.ok) throw new Error("write error");
-      return res.json();
+    const DELETED_KEY = "strawberry_deleted_ids_v1";
+    function loadDeletedIds() {
+      try { return new Set(JSON.parse(localStorage.getItem(DELETED_KEY) || "[]")); } catch { return new Set(); }
+    }
+    function saveDeletedIds() {
+      try { localStorage.setItem(DELETED_KEY, JSON.stringify(Array.from(deletedIds).slice(-200))); } catch (_) {}
     }
 
+    async function fbPut(path, data) {
+      const res = await fetch(fbUrl(path), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(`HTTP ${res.status}: ${errText || "write error"}`);
+      }
+      return res.json();
+    }
+    async function fbPatch(path, data) {
+      const res = await fetch(fbUrl(path), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(`HTTP ${res.status}: ${errText || "patch error"}`);
+      }
+      return res.json();
+    }
     async function fbDelete(path) {
       const res = await fetch(fbUrl(path), { method: "DELETE" });
-      if (!res.ok) throw new Error("delete error");
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        throw new Error(`HTTP ${res.status}: ${errText || "delete error"}`);
+      }
     }
 
     function showToast(text) {
@@ -387,18 +563,65 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    let lastSalawatHourKey = "";
-    function showSalawatReminder() {
-      const el = document.getElementById("salawatToast");
-      el.textContent = "🍏🍓 اللهم صلّ وسلم على نبينا محمد — تذكير كل ساعة (GMT)";
-      el.classList.add("show");
-      clearTimeout(showSalawatReminder._t);
-      showSalawatReminder._t = setTimeout(() => el.classList.remove("show"), 6000);
+    /* Copyright-free Web Audio API chimes */
+    function playChime(kind = "incoming") {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = kind === "send"
+          ? [{ f: 660, t: 0, d: 0.08, g: 0.06 }]
+          : [{ f: 784, t: 0, d: 0.11, g: 0.09 }, { f: 1046.5, t: 0.12, d: 0.18, g: 0.09 }];
+        notes.forEach(n => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(n.g, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.02);
+        });
+      } catch (_) {}
     }
+
+    function triggerWaNotification(sender, text, withSound = true) {
+      const banner = document.getElementById("waNotif");
+      document.getElementById("waNotifSender").textContent = sender;
+      document.getElementById("waNotifTime").textContent = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("waNotifText").textContent = text;
+      banner.classList.add("show");
+      clearTimeout(triggerWaNotification._t);
+      triggerWaNotification._t = setTimeout(() => banner.classList.remove("show"), 4200);
+      if (withSound) playChime("incoming");
+      if (navigator.vibrate) { try { navigator.vibrate([80, 40, 80]); } catch (_) {} }
+    }
+
+    function handleWaNotifClick() {
+      document.getElementById("waNotif").classList.remove("show");
+      if (currentUser) goScreen("chatScreen");
+    }
+
+    async function enableBrowserNotifications() {
+      if (!("Notification" in window)) return showToast("المتصفح لا يدعم إشعارات النظام");
+      try {
+        const perm = await Notification.requestPermission();
+        showToast(perm === "granted" ? "تم تفعيل إشعارات المتصفح" : "تم رفض الإذن أو تأجيله");
+      } catch (_) { showToast("تعذر طلب الإذن على هذا الجهاز"); }
+    }
+
+    let lastSalawatHourKey = "";
     setInterval(() => {
       const now = new Date();
       const key = `${now.getUTCFullYear()}-${now.getUTCMonth()+1}-${now.getUTCDate()}-${now.getUTCHours()}`;
-      if (now.getUTCMinutes() === 0 && lastSalawatHourKey !== key) { lastSalawatHourKey = key; showSalawatReminder(); }
+      if (now.getUTCMinutes() === 0 && lastSalawatHourKey !== key) {
+        lastSalawatHourKey = key;
+        const el = document.getElementById("salawatToast");
+        el.textContent = "اللهم صلّ وسلم على نبينا محمد — تذكير كل ساعة (GMT)";
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 6000);
+      }
     }, 20000);
 
     function setWallpaper(key, customDataUrl = null) {
@@ -425,8 +648,7 @@
           const canvas = document.createElement("canvas");
           const maxW = 900;
           const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           setWallpaper("custom", canvas.toDataURL("image/jpeg", 0.72));
         };
@@ -452,6 +674,23 @@
       inp.focus(); inp.setSelectionRange(s + emoji.length, s + emoji.length);
     }
 
+    function handleTypingInput() {
+      if (!currentUser) return;
+      fbPut(`${ROOM_TYPING_PATH}/${encodeURIComponent(currentUser.name)}`, Date.now()).catch(() => {});
+      clearTimeout(typingDebounce);
+      typingDebounce = setTimeout(() => {
+        fbPut(`${ROOM_TYPING_PATH}/${encodeURIComponent(currentUser.name)}`, 0).catch(() => {});
+      }, 2400);
+    }
+
+    function setReplyTo(msg) {
+      replyingTo = { id: msg.id, sender: msg.sender, preview: msg.type === "audio" ? "رسالة صوتية" : (msg.text || "") };
+      document.getElementById("replyBarText").textContent = `رد على ${msg.sender}: ${replyingTo.preview}`;
+      document.getElementById("replyBar").classList.add("active");
+      document.getElementById("msgInput").focus();
+    }
+    function cancelReply() { replyingTo = null; document.getElementById("replyBar").classList.remove("active"); }
+
     async function markRoomRead() {
       if (!currentUser) return;
       try {
@@ -464,21 +703,65 @@
     async function syncAll() {
       if (!currentUser) return;
       try {
-        const [mRes, rRes] = await Promise.all([
+        const [mRes, rRes, tRes] = await Promise.all([
           fetch(fbUrl(ROOM_MESSAGES_PATH), { cache: "no-store" }),
-          fetch(fbUrl(ROOM_READ_PATH), { cache: "no-store" })
+          fetch(fbUrl(ROOM_READ_PATH), { cache: "no-store" }),
+          fetch(fbUrl(ROOM_TYPING_PATH), { cache: "no-store" })
         ]);
-        if (mRes.ok && !isSending) {
+        if (!mRes.ok) {
+          document.getElementById("syncStatus").textContent = `خطأ Firebase (${mRes.status})`;
+        } else if (!isSending) {
           const remote = await mRes.json();
-          const arr = Array.isArray(remote) ? remote.filter(Boolean) : (remote && typeof remote === "object" ? Object.values(remote).filter(Boolean) : []);
+          const entries = Array.isArray(remote)
+            ? remote.map((v, i) => [String(i), v]).filter(([, v]) => v && typeof v === "object")
+            : (remote && typeof remote === "object" ? Object.entries(remote).filter(([, v]) => v && typeof v === "object") : []);
+
           const map = new Map();
-          arr.forEach(m => { if (m && m.id) map.set(m.id, m); });
-          messages.forEach(m => { if (m._pending && !map.has(m.id)) map.set(m.id, m); });
+          entries.forEach(([key, m]) => {
+            const id = m.id || key;
+            if (!id) return;
+            map.set(id, { ...m, id, _key: key });
+          });
+
+          // Keep local pending messages; also keep local messages if remote is temporarily empty right after a write
+          messages.forEach(m => {
+            if (!m || !m.id) return;
+            if (m._pending && !map.has(m.id)) {
+              map.set(m.id, m);
+            } else if (!hasSyncedOnce && entries.length === 0 && !deletedIds.has(m.id)) {
+              map.set(m.id, m);
+            }
+          });
+
+          // Clean stale deletedIds that are no longer in remote
+          deletedIds.forEach(id => { if (!map.has(id)) deletedIds.delete(id); });
+          saveDeletedIds();
+
+          const prevLatest = messages.length ? messages[messages.length - 1] : null;
           messages = Array.from(map.values()).sort((a, b) => (a.time || 0) - (b.time || 0));
           localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+          hasSyncedOnce = true;
           document.getElementById("syncStatus").textContent = "متصل بـ Firebase";
+
+          const latest = messages.length ? messages[messages.length - 1] : null;
+          if (latest && latest.sender !== currentUser.name && latest.id !== lastNotifiedMsgId && (!prevLatest || latest.time > prevLatest.time)) {
+            lastNotifiedMsgId = latest.id;
+            const preview = latest.type === "audio" ? "رسالة صوتية" : (latest.text || "رسالة جديدة");
+            triggerWaNotification(latest.sender, preview, true);
+            if ("Notification" in window && Notification.permission === "granted" && document.hidden) {
+              try { new Notification(latest.sender, { body: preview }); } catch (_) {}
+            }
+          }
         }
         if (rRes.ok) readState = (await rRes.json()) || {};
+        if (tRes.ok) {
+          typingState = (await tRes.json()) || {};
+          const partnerTypingAt = Number(typingState[currentUser.partner] || 0);
+          const isTyping = (Date.now() - partnerTypingAt) < 3500;
+          const pill = document.getElementById("typingPill");
+          document.getElementById("typingLabel").textContent = `${currentUser.partner} يكتب الآن`;
+          pill.classList.toggle("active", isTyping);
+        }
         if (document.getElementById("chatScreen").classList.contains("active")) {
           renderMessages();
           markRoomRead();
@@ -493,15 +776,19 @@
       const text = inp.value.trim();
       if (!text || !currentUser) return;
       inp.value = "";
+      const replySnap = replyingTo;
+      cancelReply();
       await pushMessage({
         id: "m_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
         sender: currentUser.name,
-        symbol: currentUser.symbol,
+        iconId: currentUser.iconId,
         time: Date.now(),
         type: "text",
         text,
+        replyTo: replySnap,
         delivered: false
       });
+      playChime("send");
     }
 
     async function pushMessage(msg) {
@@ -513,12 +800,19 @@
       try {
         const { _pending, ...clean } = localMsg;
         clean.delivered = true;
+        clean.clientId = CLIENT_ID;
+        deletedIds.delete(clean.id);
+        saveDeletedIds();
         await fbPut(`${ROOM_MESSAGES_PATH}/${clean.id}`, clean);
         messages = messages.map(m => m.id === clean.id ? clean : m);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
         renderMessages(true);
-      } catch (_) {
-        showToast("تعذر إرسال الرسالة إلى Firebase");
+      } catch (err) {
+        const msgErr = (err && err.message) ? err.message : "";
+        document.getElementById("syncStatus").textContent = msgErr.includes("401") || msgErr.includes("403")
+          ? "مرفوض من Firebase Rules (401/403)"
+          : "فشل الحفظ السحابي (محفوظ محلياً)";
+        showToast(msgErr.includes("401") || msgErr.includes("403") ? "قواعد Firebase تمنع الكتابة" : "تعذر إرسال الرسالة إلى Firebase");
       } finally {
         isSending = false;
       }
@@ -534,7 +828,7 @@
       if (isRecording) return finishVoiceRecording();
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : (MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "");
+        const mimeType = MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : (MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "");
         mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
         audioChunks = [];
         recStartTime = Date.now();
@@ -547,20 +841,23 @@
           document.getElementById("voiceBtn").classList.remove("recording");
           if (!audioChunks.length || audioChunks._cancelled) return;
           const duration = Math.max(1, Math.round((Date.now() - recStartTime) / 1000));
-          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/mp4" });
           const reader = new FileReader();
           reader.onloadend = async () => {
             if (!currentUser) return;
             await pushMessage({
               id: "v_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
               sender: currentUser.name,
-              symbol: currentUser.symbol,
+              iconId: currentUser.iconId,
               time: Date.now(),
               type: "audio",
               audioData: reader.result,
               duration,
+              replyTo: replyingTo,
               delivered: false
             });
+            cancelReply();
+            playChime("send");
           };
           reader.readAsDataURL(blob);
         };
@@ -578,17 +875,10 @@
       }
     }
 
-    function finishVoiceRecording() {
-      if (mediaRecorder && isRecording) mediaRecorder.stop();
-    }
-
+    function finishVoiceRecording() { if (mediaRecorder && isRecording) mediaRecorder.stop(); }
     function cancelVoiceRecording() {
-      if (mediaRecorder && isRecording) {
-        audioChunks._cancelled = true;
-        mediaRecorder.stop();
-      }
-      clearInterval(recTimer);
-      isRecording = false;
+      if (mediaRecorder && isRecording) { audioChunks._cancelled = true; mediaRecorder.stop(); }
+      clearInterval(recTimer); isRecording = false;
       document.getElementById("recBar").classList.remove("active");
       document.getElementById("voiceBtn").classList.remove("recording");
     }
@@ -598,51 +888,21 @@
       const seek = document.getElementById(`seek_${msgId}`);
       const curEl = document.getElementById(`cur_${msgId}`);
       if (!src) return;
-
       if (activeAudioMsgId === msgId && activeAudioEl) {
-        if (!activeAudioEl.paused) {
-          activeAudioEl.pause();
-          if (btn) btn.textContent = "▶";
-          return;
-        } else {
-          activeAudioEl.play().catch(() => {});
-          if (btn) btn.textContent = "⏸";
-          return;
-        }
+        if (!activeAudioEl.paused) { activeAudioEl.pause(); if (btn) btn.textContent = "▶"; return; }
+        activeAudioEl.play().catch(() => {}); if (btn) btn.textContent = "⏸"; return;
       }
-
-      if (activeAudioEl) {
-        activeAudioEl.pause();
-        const prevBtn = document.getElementById(`play_${activeAudioMsgId}`);
-        if (prevBtn) prevBtn.textContent = "▶";
-      }
-
+      if (activeAudioEl) { activeAudioEl.pause(); const prev = document.getElementById(`play_${activeAudioMsgId}`); if (prev) prev.textContent = "▶"; }
       const audio = new Audio(src);
-      activeAudioEl = audio;
-      activeAudioMsgId = msgId;
+      activeAudioEl = audio; activeAudioMsgId = msgId;
       if (btn) btn.textContent = "⏸";
-
-      audio.ontimeupdate = () => {
-        if (audio.duration && seek) seek.value = (audio.currentTime / audio.duration) * 100;
-        if (curEl) curEl.textContent = formatDuration(audio.currentTime);
-      };
-      audio.onended = () => {
-        if (btn) btn.textContent = "▶";
-        if (seek) seek.value = 0;
-        if (curEl) curEl.textContent = "00:00";
-        activeAudioMsgId = null;
-        activeAudioEl = null;
-      };
-      audio.play().catch(() => {
-        showToast("تعذر تشغيل الفويس");
-        if (btn) btn.textContent = "▶";
-      });
+      audio.ontimeupdate = () => { if (audio.duration && seek) seek.value = (audio.currentTime / audio.duration) * 100; if (curEl) curEl.textContent = formatDuration(audio.currentTime); };
+      audio.onended = () => { if (btn) btn.textContent = "▶"; if (seek) seek.value = 0; if (curEl) curEl.textContent = "00:00"; activeAudioMsgId = null; activeAudioEl = null; };
+      audio.play().catch(() => { showToast("تعذر تشغيل الفويس"); if (btn) btn.textContent = "▶"; });
     }
 
     function seekAudio(msgId, val) {
-      if (activeAudioMsgId === msgId && activeAudioEl && activeAudioEl.duration) {
-        activeAudioEl.currentTime = (Number(val) / 100) * activeAudioEl.duration;
-      }
+      if (activeAudioMsgId === msgId && activeAudioEl && activeAudioEl.duration) activeAudioEl.currentTime = (Number(val) / 100) * activeAudioEl.duration;
     }
 
     function openMsgMenu(msgId) {
@@ -656,6 +916,7 @@
       document.getElementById("msgMenuBackdrop").classList.add("open");
     }
     function closeMsgMenu() { selectedMsgId = null; document.querySelectorAll(".msg.pressing").forEach(el => el.classList.remove("pressing")); document.getElementById("msgMenuBackdrop").classList.remove("open"); }
+    function replySelectedMessage() { const m = messages.find(x => x.id === selectedMsgId); closeMsgMenu(); if (m) setReplyTo(m); }
     async function copySelectedMessage() { const m = messages.find(x => x.id === selectedMsgId); closeMsgMenu(); if (m && m.text) { try { await navigator.clipboard.writeText(m.text); showToast("تم النسخ"); } catch (_) {} } }
     async function editSelectedMessage() {
       const m = messages.find(x => x.id === selectedMsgId); closeMsgMenu(); if (!m || m.type === "audio") return;
@@ -666,9 +927,18 @@
     }
     async function deleteSelectedMessage() {
       const id = selectedMsgId; closeMsgMenu();
+      if (!id) return;
+      const target = messages.find(x => x.id === id);
+      deletedIds.add(id);
+      saveDeletedIds();
       messages = messages.filter(x => x.id !== id);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); renderMessages();
-      try { await fbDelete(`${ROOM_MESSAGES_PATH}/${id}`); showToast("تم الحذف"); } catch (_) {}
+      try {
+        await fbDelete(`${ROOM_MESSAGES_PATH}/${encodeURIComponent(target?._key || id)}`);
+        showToast("تم الحذف");
+      } catch (err) {
+        showToast("تعذر الحذف من Firebase");
+      }
     }
 
     function renderMessages(forceBottom = false) {
@@ -687,8 +957,13 @@
         const delivered = isMine && (m.delivered || !m._pending);
         const tickClass = seen ? "seen" : (delivered ? "delivered" : "");
         const tickSymbol = seen ? "✓✓" : (delivered ? "✓✓" : "✓");
-        const tickHtml = isMine ? `<span class="read-tick ${tickClass}" title="${seen ? "مقروءة" : "تم الإرسال"}">${tickSymbol}</span>` : "";
+        const tickHtml = isMine ? `<span class="read-tick ${tickClass}">${tickSymbol}</span>` : "";
         const editedHtml = m.edited ? `<span>معدّلة</span>` : "";
+        const iconId = m.iconId || (m.sender === "سيداحمد" ? "ico-apple" : "ico-berry");
+
+        const replyHtml = m.replyTo
+          ? `<div class="msg-reply-box"><strong>${escapeHtml(m.replyTo.sender || "")}:</strong> ${escapeHtml(m.replyTo.preview || "")}</div>`
+          : "";
 
         let bodyHtml = "";
         if (m.type === "audio" && m.audioData) {
@@ -706,15 +981,13 @@
           bodyHtml = `<div>${escapeHtml(m.text || "")}</div>`;
         }
 
-        div.innerHTML = `<div class="msg-sender">${m.symbol || ""} ${escapeHtml(m.sender || "")}</div>${bodyHtml}<div class="msg-footer">${editedHtml}<span>${t}</span>${tickHtml}</div>`;
+        div.innerHTML = `<div class="msg-sender"><svg class="ic-sm"><use href="#${iconId}"/></svg><span>${escapeHtml(m.sender || "")}</span></div>${replyHtml}${bodyHtml}<div class="msg-footer">${editedHtml}<span>${t}</span>${tickHtml}</div>`;
 
         let pressTimer = null;
         const startPress = () => { clearTimeout(pressTimer); div.classList.add("pressing"); pressTimer = setTimeout(() => openMsgMenu(m.id), 480); };
         const cancelPress = () => { clearTimeout(pressTimer); div.classList.remove("pressing"); };
-        div.addEventListener("pointerdown", startPress);
-        div.addEventListener("pointerup", cancelPress);
-        div.addEventListener("pointerleave", cancelPress);
-        div.addEventListener("pointercancel", cancelPress);
+        div.addEventListener("pointerdown", startPress); div.addEventListener("pointerup", cancelPress);
+        div.addEventListener("pointerleave", cancelPress); div.addEventListener("pointercancel", cancelPress);
         div.addEventListener("contextmenu", (e) => { e.preventDefault(); openMsgMenu(m.id); });
         box.appendChild(div);
       });
@@ -736,12 +1009,13 @@
       const key = (norm === normalizeAr("هدى") || norm === normalizeAr("فراولة")) ? "هدى" : (norm === normalizeAr("سيداحمد") ? "سيداحمد" : null);
       if (!key) { document.getElementById("loginError").textContent = "استخدم: هدى أو سيداحمد"; return; }
       currentUser = PROFILES[key];
-      document.getElementById("homeAvatar").textContent = currentUser.symbol;
-      document.getElementById("homeTitle").textContent = `${currentUser.name} ❤️ ${currentUser.partner}`;
-      document.getElementById("homeRole").textContent = `رمزك: ${currentUser.symbol} ${currentUser.role}`;
-      document.getElementById("coupleSymbols").textContent = `${currentUser.symbol} ❤️ ${currentUser.partnerSymbol}`;
-      document.getElementById("partnerAvatar").textContent = currentUser.partnerSymbol;
-      document.getElementById("partnerName").textContent = `${currentUser.partner} ${currentUser.partnerSymbol}`;
+      document.getElementById("homeAvatar").innerHTML = `<svg class="ic"><use href="#${currentUser.iconId}"/></svg>`;
+      document.getElementById("homeTitle").textContent = `${currentUser.name} · ${currentUser.partner}`;
+      document.getElementById("homeRole").textContent = `رمزك: ${currentUser.role}`;
+      document.getElementById("coupleSymbols").innerHTML = `<svg style="width:36px;height:36px"><use href="#${currentUser.iconId}"/></svg><span style="color:var(--pink);font-weight:800">♥</span><svg style="width:36px;height:36px"><use href="#${currentUser.partnerIconId}"/></svg>`;
+      document.getElementById("partnerAvatar").innerHTML = `<svg class="ic"><use href="#${currentUser.partnerIconId}"/></svg>`;
+      document.getElementById("partnerName").textContent = currentUser.partner;
+      document.getElementById("waNotifAvatar").innerHTML = `<svg class="ic"><use href="#${currentUser.partnerIconId}"/></svg>`;
       loadSavedWallpaper();
       clearInterval(pollTimer);
       pollTimer = setInterval(syncAll, 2000);
